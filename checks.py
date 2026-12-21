@@ -126,6 +126,17 @@ def layout_of(parsed, doc, history):
     return str(value)
 
 
+def amount_after(quote, label):
+    """The amount printed right after a box's label on the same line of the quote, if there is one.
+    On a line holding two boxes, like "1 Wages 90,000.00  2 Federal income tax 9,870.00", this is
+    what tells box 1's number from box 2's."""
+    for line in (quote or "").splitlines():
+        found = re.search(rf"{re.escape(label)}[^\d|]*?(\d[\d,]*\.\d{{2}})", clean(line))
+        if found:
+            return float(found.group(1).replace(",", ""))
+    return None
+
+
 # ---------- the checks ----------
 
 def check_quote(f, doc):
@@ -163,21 +174,32 @@ def check_quote(f, doc):
     except ValueError:
         f.flag("quote", f"{f.value!r} isn't a number")
         return
-    if not any(abs(a - value) < 0.005 for a in amounts_in(quote)):
+    shown = any(abs(a - value) < 0.005 for a in amounts_in(quote))
+    if not shown:
         f.flag("quote", f"the quote doesn't show {value:,.2f}")
     if f.track == "box12":
-        if not re.search(rf"\b{re.escape(f.code or '?')}\b", f.quote or "", re.I):
+        code = re.escape(f.code or "?")
+        paired = amounts_in(" ".join(re.findall(rf"(?<![A-Za-z0-9]){code}:?\s+\$?(\d[\d,]*\.\d{{2}})",
+                                                f.quote or "", re.I)))
+        if not re.search(rf"\b{code}\b", f.quote or "", re.I):
             f.flag("quote", f"the quote doesn't show code {f.code}")
+        elif shown and not any(abs(a - value) < 0.005 for a in paired):
+            f.flag("quote", f"the quote doesn't show code {f.code} next to {value:,.2f}")
     elif BOX_NAMES[f.track[3:]] not in quote:
         f.flag("quote", f"the quote doesn't name box {f.track[3:]}")
+    elif shown:
+        after = amount_after(f.quote, BOX_NAMES[f.track[3:]])
+        if after is not None and abs(after - value) > 0.005:
+            f.flag("quote", f"the amount right after the box {f.track[3:]} label in the quote is {after:,.2f}")
 
 
 def dropped_box12_lines(figures, text, cfg):
-    """Box 12 lines on the page (a code right before an amount) whose code the model never returned."""
+    """Box 12 lines on the page (a code right before an amount, like "D 5,790.00" or "Code D: 5,790.00")
+    whose code the model never returned."""
     returned = {f.code for f in figures if f.track == "box12"}
     codes = "|".join(sorted(cfg["box12_codes"], key=len, reverse=True))      # DD before D
     dropped = []
-    for code, amount in re.findall(rf"(?<![A-Za-z0-9])({codes})\s+\$?(\d[\d,]*\.\d{{2}})", text or ""):
+    for code, amount in re.findall(rf"(?<![A-Za-z0-9])({codes}):?\s+\$?(\d[\d,]*\.\d{{2}})", text or ""):
         if code not in returned:
             returned.add(code)
             f = Figure(f"Box 12 code {code}", "box12", None, None, None, code)
@@ -228,7 +250,7 @@ def check_math(by, cfg, notes):
         both("15", "box 1 is higher than box 5, which is unusual")
 
 
-def check_rules(figures, by, cfg, holds, ask, notes):
+def check_rules(figures, by, cfg, holds, ask, notes, doc=""):
     employer = by["employer"].value if isinstance(by["employer"].value, str) else "the employer"
     try:
         year = int(float(str(by["tax_year"].value).strip()))       # 2026, "2026" or 2026.0
@@ -253,7 +275,11 @@ def check_rules(figures, by, cfg, holds, ask, notes):
         occupation_box.flag("rules", "occupation codes in box 14b are 3-digit numbers")
     if "TP" in codes:
         occupation = set(re.findall(r"\b\d{3}\b", clean(by["box14b"].value)))
-        if not occupation:
+        printed = re.search(r"occupation code.{0,15}?\b(\d{3})\b", doc)          # what the page itself shows
+        if not occupation and printed:
+            occupation_box.flag("rules", f"the W-2 shows occupation code {printed.group(1)}, but the model "
+                                         "didn't read it")
+        elif not occupation:
             ask.append(f"Your W-2 from {employer} shows tips (code TP) but no occupation code in box 14b. "
                        "Could you ask them for a corrected W-2 (Form W-2c)? We need the code to check the new "
                        "tips deduction.")
@@ -308,7 +334,7 @@ def review(text, parsed, history, cfg=CONFIG, file_key="", use_history=True):
         check_quote(f, doc)
     figures[-1:-1] = dropped_box12_lines(figures, text, cfg)     # listed before box 14b
     check_math(by, cfg, result.notes)
-    check_rules(figures, by, cfg, result.holds, result.ask, result.notes)
+    check_rules(figures, by, cfg, result.holds, result.ask, result.notes, doc)
     check_confidence(figures, cfg)
     if use_history:
         check_track_record(figures, layout, history, cfg, file_key)

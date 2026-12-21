@@ -34,3 +34,26 @@ def test_planted_mistakes_and_held_w2s():
     assert any("Planted mistakes" in c.value for c in page.caption)
     assert any("for 2025" in e.value for e in page.error)
     assert "2 W-2(s) held" in summary(page)
+
+
+def test_make_a_new_w2_catches_the_default_mistake():
+    page = AppTest.from_file(APP, default_timeout=60).run()
+    assert not page.exception
+    assert any("The checks sent 2 of 2 to a person" in m.value for m in page.markdown)
+
+
+def test_make_a_new_w2_explains_the_mistake_only_the_track_record_catches():
+    page = AppTest.from_file(APP, default_timeout=60).run()
+    page.selectbox(key="make_kind").select_index(1).run()              # restaurant server on TipTrack
+    page.checkbox(key="make_mistake|next_box").check().run()
+    assert not page.exception and not any("Missed" in e.value for e in page.error)
+    page.checkbox(key="make_track").uncheck().run()
+    assert any("Missed: Box 1 wages" in e.value and "track record" in e.value for e in page.error)
+
+
+def test_make_a_new_w2_refuses_impossible_numbers():
+    page = AppTest.from_file(APP, default_timeout=60).run()
+    tips = next(n for n in page.number_input if n.key and n.key.endswith("|tips"))
+    tips.set_value(1_900_000.0).run()
+    assert not page.exception
+    assert any("can't be more than" in e.value for e in page.error)

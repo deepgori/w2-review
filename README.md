@@ -18,11 +18,16 @@ All W-2s, people and companies are made up. Not tax advice.
 
 ## Try it in 15 minutes
 
-1. Open the live app: https://w2-review.streamlit.app. Nothing to install. It replays the models' recorded answers.
-2. Go through the four clients in order: **typical**, **new 2026 codes**, **teacher**, **invalid**. Every figure shows its decision and why, and "What the model returned" shows the model's raw answer.
-3. Switch *Whose reading to check* to see Qwen3 8B's different mistakes on the same W-2, or (under **invalid**) the mistakes planted by hand.
-4. Scroll to the report card at the bottom: 20 test W-2s with known answers.
+1. Open the live app: https://w2-review.streamlit.app. Nothing to install.
+2. **Sample clients:** go through the four clients in order: **typical**, **new 2026 codes**, **teacher**, **invalid**. These replay answers recorded from real runs of the two models. Every figure shows its decision and why, and "What the model returned" shows the model's raw answer. Switch *Whose reading to check* to see Qwen3 8B's different mistakes on the same W-2, or (under **invalid**) the mistakes planted by hand.
+3. **Make a new W-2:** make your own W-2 (any kind, any payroll layout, this year or last, your own amounts), tick mistakes for the reader to make, and see which checks catch them. An answer key marks every figure the reading got wrong and whether it was caught. No model runs on the hosted app, so this reading is simulated and labeled as such: the correct reading plus the mistakes you tick, copied from what the real models did or planted. Run the app locally with Ollama and the real model reads your W-2 instead.
+   Try **Restaurant server**, tick *Box 1 given box 2's amount*, then untick the track record. The checks miss it, and the page says why.
+4. **Report card:** 20 test W-2s with known answers.
 5. Optional: run it locally (below), run the tests, or read `checks.py`, where every decision is made.
+
+![The Make a new W-2 tab: a made-up restaurant W-2, three mistakes copied from the real models, and an answer key](docs/make_w2.png)
+
+*Make a new W-2: three mistakes copied from the real models, ticked on a made-up W-2. The answer key shows each wrong figure caught, with the reason.*
 
 ## Run it
 
@@ -35,7 +40,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app replays the models' **recorded answers** from `runs/`, so it works without a model. Command line:
+The app replays the models' **recorded answers** from `runs/`, and the Make a new W-2 tab uses the simulated reader in `simulate.py`, so it works without a model. Command line:
 
 ```bash
 python cli.py samples/2_new_2026_codes                 # recorded Qwen3.5 4B answers
@@ -49,7 +54,7 @@ pip install -r requirements-dev.txt && python -m pytest
 
 1. Install [Ollama](https://ollama.com) and pull a model: `ollama pull qwen3.5:4b`
 2. `python run_model.py` reads every sample and test W-2 and saves the answers to `runs/<model>/`. Use `--model qwen3:8b` for another model.
-3. The app then also offers "Live model from config.toml".
+3. The app then also offers the live model: on the sample clients, and in Make a new W-2, where it reads the W-2 you made (about a minute on a laptop). You can edit the W-2's text first.
 
 ### Use a paid model instead
 
@@ -68,10 +73,10 @@ Change `[model]` in `config.toml`, for example `provider = "openai_compatible"` 
 
 For each figure the model read (`checks.py`):
 
-1. **Quote:** the quoted text must be in the W-2, name the right box and show the number. A blank box whose quote shows a number is flagged. A box 12 line on the page (a code right before an amount) that the model never returned is added as a figure for a person.
+1. **Quote:** the quoted text must be in the W-2, name the right box and show the number. On a line that holds two boxes, the number must be the one right after its own label, and a box 12 code must sit next to its amount. A blank box whose quote shows a number is flagged. A box 12 line on the page (a code right before an amount) that the model never returned is added as a figure for a person.
 2. **The form's own math:** box 4 must be 6.2% of boxes 3 + 7, up to the 2026 limit of $184,500. Box 6 must be 1.45% of box 5, plus 0.9% above $200,000. When a pair doesn't fit, both boxes go to a person. Blank boxes 3 and 4 with Medicare present are a known pattern, not an error.
 3. **Track record:** a payroll layout is new until people have checked 5 of its W-2s, and a box that was wrong more than 2% of the time keeps being checked. A random 2% of accepted figures is also checked, so the record stays honest. The history in `history.csv` is made up.
-4. **This year's rules:** the tax year, valid box 12 codes, and the codes new on 2026 W-2s (TP tips, TT overtime, TA). Tips without a 3-digit occupation code in box 14b mean asking the employer for a corrected W-2. A code of 000 means the tips don't count toward the tips deduction.
+4. **This year's rules:** the tax year, valid box 12 codes, and the codes new on 2026 W-2s (TP tips, TT overtime, TA). Tips without a 3-digit occupation code in box 14b mean asking the employer for a corrected W-2, unless the page shows a code the model didn't read, which goes to a person instead. A code of 000 means the tips don't count toward the tips deduction.
 
 The model's own confidence is used too, but the report card shows how little it catches on its own.
 
@@ -94,7 +99,7 @@ What it shows:
 
 - **Both models read every dollar amount in boxes 1 to 7 correctly.** Every mistake was a box 12 code or box 14b: look-alike codes (DD read as D, TT read as T), codes taken from the "12a" and "12b" labels, and labels or other text put in box 14b. Codes matter: TP and TT drive the new tips and overtime deductions.
 - **Confidence didn't help.** Every wrong answer the models gave came with a confidence of 0.85 to 1.0, and the lines they skipped had no confidence at all, so a confidence cut-off caught none.
-- **The quote, page and rule checks caught every mistake on their own.** The track record added 35 to 40 figures for a person without catching anything extra. Its job is the mistake those checks can't see, a wrong value that is quoted and fits the math, and these models didn't make one here. Measuring that on real W-2s comes first. If it doesn't happen, the track record should go.
+- **The quote, page and rule checks caught every mistake on their own.** The track record added 35 to 40 figures for a person without catching anything extra. Its job is the mistake those checks can't see, a wrong value that is quoted and fits the math, and these models didn't make one here. The Make a new W-2 tab shows one: on TipTrack's table layout, a number taken from the next column. Measuring that on real W-2s comes first. If it doesn't happen, the track record should go.
 - **The math checks didn't fire on a real mistake either**, because the dollar amounts were right. They catch the planted swapped digits, and would matter more on scans.
 
 ## Changing the rules
@@ -106,14 +111,15 @@ Everything is in `config.toml`: tax year, rates and limits, tolerance, the confi
 - **Prompt v1 to v2:** the first prompt let the model quote bare numbers like "70,400.00". That proves the number is on the page, but not that it belongs to that box. Quotes now include the box label, and the checks require it.
 - **The dropped-line check:** on the tip W-2, Qwen3.5 4B never returned the TP and TT lines. Nothing flagged a line the model left out, so the checks now compare box 12 codes printed on the page with the codes the model returned.
 - **Prompt v2 to v3:** the first Qwen3 8B run wrapped every number in an object, like `{"amount": 69087.42}`, because the schema allowed any value. The checks sent every figure to a person instead of guessing. The schema now types every field, and both models were run again.
+- **Making W-2s and planting mistakes on them:** ticking each mistake on made-up W-2s of every kind and layout (`tests/test_make.py`) found four gaps the 20 test W-2s hadn't shown. A look-alike code (DD read as D) passed when a D sat elsewhere on the same line. A number taken from the box next to it passed on Summit's two-box lines. A dropped box 12 line printed as "Code E: 2,400.00" went unnoticed. And junk read into box 14b drafted a message asking the client for a corrected W-2, though the form showed code 102. Each now has a check. The report card and the recorded samples didn't change, since the models didn't make these mistakes there.
 
 ## What is real, mocked or left out
 
-- **Real:** the checks, review screen, track record updates, download, report card, and the models' answers, which were recorded from real runs of Qwen3.5 4B and Qwen3 8B on a laptop (prompt w2-v3).
-- **Mocked or synthetic:** every W-2 is made up and given as text, standing in for a scanned PDF. The review history is made up. `samples/4_invalid/planted.json` holds mistakes planted by hand, labeled as such.
+- **Real:** the checks, review screen, track record updates, download, report card, W-2 maker and answer key, and the models' answers, which were recorded from real runs of Qwen3.5 4B and Qwen3 8B on a laptop (prompt w2-v3). The live model path in Make a new W-2 was run with Qwen3.5 4B: on a new tip W-2 it repeated its recorded mistakes (TP read as D, TT as T, a label in box 14b), and all five wrong figures were caught.
+- **Mocked or synthetic:** every W-2 is made up and given as text, standing in for a scanned PDF. The review history is made up. `samples/4_invalid/planted.json` holds mistakes planted by hand, labeled as such. The simulated reader in the Make a new W-2 tab (`simulate.py`) is not AI: it returns the correct reading plus the mistakes you tick, and the app labels it as simulated.
 - **Left out:** reading PDFs and photos directly, other forms (1099s), state boxes 15 to 20, saving the track record to a database, user accounts, and running the paid-model connections.
-- **Known limits:** when a form puts labels and values on different rows, models rarely quote both rows exactly, so those figures go to a person even when the value is right. The dropped-line check only works when a box 12 code is printed right before its amount. 20 test W-2s is a small sample.
+- **Known limits:** when a form puts labels and values on different rows, models rarely quote both rows exactly, so those figures go to a person even when the value is right. The dropped-line check only works when a box 12 code is printed right before its amount. On TipTrack's table layout a quote covers the whole row, so a number from the next column passes the quote check and only the track record catches it. A blank box whose label ends a table row gets a false alarm. 20 test W-2s is a small sample.
 
 ## Files
 
-`readers.py` the model slot · `checks.py` the checks · `app.py` web page · `cli.py` command line · `run_model.py` records a model's answers · `evaluate.py` report card · `make_w2s.py` makes the synthetic W-2s · `config.toml` settings · `history.csv` made-up review history · `tests/`
+`readers.py` the model slot · `checks.py` the checks · `app.py` web page · `cli.py` command line · `run_model.py` records a model's answers · `evaluate.py` report card · `make_w2s.py` makes the synthetic W-2s · `simulate.py` the simulated reader for Make a new W-2 · `config.toml` settings · `history.csv` made-up review history · `tests/`

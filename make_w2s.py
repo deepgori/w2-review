@@ -1,4 +1,5 @@
-"""Make the synthetic W-2s: the four demo samples and a 20-document test set with answers.
+"""Make the synthetic W-2s: the four demo samples, a 20-document test set with answers, and
+one W-2 at a time for the app's "Make a new W-2" tab (make_one).
 
 Everything here is made up. Each layout prints the same boxes differently, the way
 different payroll companies do, because that's where reading mistakes come from.
@@ -13,8 +14,9 @@ SS, MED, EXTRA, EXTRA_OVER, BASE = 0.062, 0.0145, 0.009, 200000, 184500
 
 
 def amounts(gross, k401=0.0, pretax=0.0, hsa=0.0, tips=0.0, overtime=0.0, pension=0.0,
-            no_ss=False, fed=None, codes=(), box14b=None, year=2026):
-    """The boxes a payroll system would print. gross includes tips and overtime pay."""
+            no_ss=False, fed=None, codes=(), box14b=None, year=2026, retirement_code="D"):
+    """The boxes a payroll system would print. gross includes tips and overtime pay.
+    k401 is the retirement savings taken from pay: code D for a 401(k), E for a 403(b)."""
     fica = round(gross - pretax - hsa, 2)
     box1 = round(fica - k401 - pension, 2)
     box3 = box4 = box7 = None
@@ -23,7 +25,7 @@ def amounts(gross, k401=0.0, pretax=0.0, hsa=0.0, tips=0.0, overtime=0.0, pensio
         box7 = round(min(tips, BASE - box3), 2) if tips else None
         box4 = round(SS * (box3 + (box7 or 0)), 2)
     box6 = round(MED * fica + EXTRA * max(0, fica - EXTRA_OVER), 2)
-    box12 = [("D", k401)] if k401 else []
+    box12 = [(retirement_code, k401)] if k401 else []
     box12 += [("W", hsa)] if hsa else []
     box12 += [("TP", tips)] if tips else []
     box12 += [("TT", overtime)] if overtime else []
@@ -69,13 +71,15 @@ def summit(w, b):
     lines.append(f"7 Social security tips {m(t['7'])}      8 Allocated tips")
     if b["box12"]:
         lines.append("    ".join(f"12{'abcd'[i]} {c} {m(a)}" for i, (c, a) in enumerate(b["box12"])))
+    if b["box14b"]:
+        lines.append(f"14b Tipped occupation code {b['box14b']}")
     return "\n".join(lines + ["Summit Payroll Services - Employee copy"])
 
 
 def tiptrack(w, b):
     t = b["boxes"]
-    codes = b["box12"] + [("", None)] * (2 - len(b["box12"]))
-    return "\n".join([
+    codes = b["box12"] + [("", None)] * (4 - len(b["box12"]))
+    lines = [
         f"FORM W-2  {b['tax_year']}  WAGE AND TAX STATEMENT",
         f"EMPLOYER  {w['employer']}", f"EMPLOYEE  {w['employee']}",
         "1 Wages, tips, other comp. | 2 Federal income tax withheld | 3 Social security wages",
@@ -83,9 +87,10 @@ def tiptrack(w, b):
         "4 Social security tax withheld | 5 Medicare wages and tips | 6 Medicare tax withheld",
         f"{m(t['4'])} | {m(t['5'])} | {m(t['6'])}",
         "7 Social security tips | 12a | 12b",
-        f"{m(t['7'])} | {codes[0][0]} {m(codes[0][1])} | {codes[1][0]} {m(codes[1][1])}",
-        "14b Tipped occupation code", b["box14b"] or "",
-        "Printed by TipTrack Payroll"])
+        f"{m(t['7'])} | {codes[0][0]} {m(codes[0][1])} | {codes[1][0]} {m(codes[1][1])}"]
+    if len(b["box12"]) > 2:
+        lines += ["12c | 12d", f"{codes[2][0]} {m(codes[2][1])} | {codes[3][0]} {m(codes[3][1])}"]
+    return "\n".join(lines + ["14b Tipped occupation code", b["box14b"] or "", "Printed by TipTrack Payroll"])
 
 
 def county(w, b):
@@ -98,9 +103,13 @@ def county(w, b):
              f"Box 4 - Social security tax withheld: {m(t['4'])}",
              f"Box 5 - Medicare wages and tips: {m(t['5'])}",
              f"Box 6 - Medicare tax withheld: {m(t['6'])}"]
+    if t["7"] is not None:
+        lines.append(f"Box 7 - Social security tips: {m(t['7'])}")
     lines += [f"Box 12{'abcd'[i]} - Code {c}: {m(a)}" for i, (c, a) in enumerate(b["box12"])]
     if w.get("pension"):
         lines.append(f"Box 14a - Other: CalSTRS {m(w['pension'])}")
+    if b["box14b"]:
+        lines.append(f"Box 14b - Tipped occupation code: {b['box14b']}")
     return "\n".join(lines + ["Prepared by Harbor County Office of Education, payroll services"])
 
 
@@ -110,8 +119,12 @@ def plain(w, b):
              "Social security tax withheld", "Medicare wages and tips", "Medicare tax withheld"]
     lines = [f"{b['tax_year']} Form W-2", f"Employer: {w['employer']}", f"Employee: {w['employee']}"]
     lines += [f"{n} (box {i + 1}): {m(t[str(i + 1)], commas=False)}" for i, n in enumerate(names)]
+    if t["7"] is not None:
+        lines.append(f"Social security tips (box 7): {m(t['7'], commas=False)}")
     if b["box12"]:
         lines.append("Box 12: " + "; ".join(f"{c} {m(a, commas=False)}" for c, a in b["box12"]))
+    if b["box14b"]:
+        lines.append(f"Tipped occupation code (box 14b): {b['box14b']}")
     return "\n".join(lines)
 
 
@@ -192,6 +205,82 @@ def testset():
         name = f"{i + 1:02d}_{layout}.txt"
         answers[name] = write(folder, name, layout, who, b)
     (folder / "answers.json").write_text(json.dumps(answers, indent=1))
+
+
+# ---------- one W-2 on demand, for the app's "Make a new W-2" tab ----------
+
+KINDS = {"office": "Office job: 401(k) and health coverage",
+         "server": "Restaurant server: tips and overtime (new 2026 codes)",
+         "teacher": "California teacher: no Social Security",
+         "high": "High earner: over the Social Security limit",
+         "part_time": "Part-time job with an HSA"}
+USUAL_LAYOUT = {"office": "northwind", "server": "tiptrack", "teacher": "county", "high": "northwind",
+                "part_time": "summit"}
+EMPLOYERS = {"office": ["Orbital Labs Inc.", "Canyon Freight LLC", "Bluewave Studios", "Pacific Crest Dental"],
+             "server": ["Cafe Solana Inc.", "Juniper Grill LLC", "Harbor Light Hotel"],
+             "teacher": ["Riverbend Unified School District", "Lakeview School District"],
+             "high": ["Ironleaf Software Inc.", "Orbital Labs Inc.", "Pioneer Builders Inc."],
+             "part_time": ["Lumen Books LLC", "Redwood Grocers", "Golden Gate Tutors"]}
+PEOPLE = ["Avery Kim", "Blake Ortiz", "Casey Nguyen", "Drew Patel", "Emery Shah", "Finley Cruz",
+          "Harper Diaz", "Jules Romero", "Morgan Ali", "Quinn Herrera", "Sage Flores", "Tatum Liu"]
+
+
+def numbers(kind, seed):
+    """Made-up amounts for one W-2 of this kind. The same seed always gives the same numbers."""
+    rng = random.Random(f"{kind}|{seed}")
+
+    def between(low, high):
+        return round(rng.uniform(low, high), 2)
+
+    n = {"gross": 0.0, "retirement": 0.0, "health": 0.0, "hsa": 0.0, "tips": 0.0, "overtime": 0.0,
+         "pension": 0.0, "social_security": True, "box14b": None}
+    if kind == "office":
+        n["gross"] = between(48000, 140000)
+        n.update(retirement=round(n["gross"] * rng.choice([0.04, 0.06, 0.1]), 2),
+                 health=float(rng.choice([5400, 7200, 9600])), hsa=float(rng.choice([0, 1500])))
+    elif kind == "server":
+        n.update(tips=between(6000, 22000), overtime=between(400, 2500), box14b="102")
+        n["gross"] = round(between(22000, 38000) + n["tips"] + n["overtime"], 2)
+    elif kind == "teacher":
+        n["gross"] = between(62000, 98000)
+        n.update(pension=round(n["gross"] * 0.10205, 2), social_security=False,
+                 retirement=float(rng.choice([0, 2400, 6000])))
+    elif kind == "high":
+        n.update(gross=between(215000, 260000), retirement=24500.0, health=float(rng.choice([7200, 9600])))
+    else:
+        n.update(gross=between(9000, 26000), hsa=float(rng.choice([600, 900, 1200])))
+    return n
+
+
+def problems_with(n):
+    """Reasons these amounts can't be on one W-2, in plain words."""
+    out = []
+    if not 0 < n["gross"] <= 2_000_000:
+        out.append("Gross pay has to be between $1 and $2,000,000.")
+    if n["tips"] + n["overtime"] > n["gross"]:
+        out.append("Tips and overtime are part of gross pay, so together they can't be more than it.")
+    if n["retirement"] + n["hsa"] + n["pension"] > n["gross"] or n["tips"] > n["gross"] - n["hsa"]:
+        out.append("Retirement savings, HSA, pension and tips can't take more than gross pay.")
+    if sum(1 for k in ("retirement", "health", "hsa", "tips", "overtime") if n[k]) > 4:
+        out.append("A W-2 has room for four box 12 lines (12a to 12d). Set one of the amounts to 0.")
+    return out
+
+
+def make_one(kind, layout, n, year=2026, seed=0):
+    """One made-up W-2 as text, and its answer key: what is printed on it."""
+    problems = problems_with(n)
+    if problems:
+        raise ValueError(" ".join(problems))
+    rng = random.Random(f"{kind}|{seed}|names")
+    who = {"employee": rng.choice(PEOPLE), "employer": rng.choice(EMPLOYERS[kind])}
+    if n["pension"]:
+        who["pension"] = n["pension"]
+    boxes = amounts(n["gross"], k401=n["retirement"], hsa=n["hsa"], tips=n["tips"], overtime=n["overtime"],
+                    pension=n["pension"], no_ss=not n["social_security"], box14b=n["box14b"], year=year,
+                    codes=[("DD", n["health"])] if n["health"] else [],
+                    retirement_code="E" if kind == "teacher" else "D")
+    render, printer = LAYOUTS[layout]
+    return render(who, boxes), {**boxes, "employer": who["employer"], "prepared_by": printer, "layout": layout}
 
 
 if __name__ == "__main__":
