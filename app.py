@@ -450,11 +450,12 @@ with st.expander("New here? How to read this page", expanded=True):
         "caught), **teacher** (unusual but valid, so no false alarm), **invalid** (last year's W-2, an "
         "unreadable scan, and mistakes planted by hand). Switch *Whose reading to check* to compare models"
         + (", or pick **Live AI** to have a real open model read them now.\n" if hosted_ready() else ".\n")
-        + ("- **Make a new W-2:** make your own W-2 and have a real open model read it live, or tick mistakes "
-           "for a simulated reader to make. Either way, see which figures the checks send to a person and "
+        + ("- **Make a new W-2:** make your own W-2, drawn as a PDF, and have a real open model read the text "
+           "pulled from it, or tick mistakes for a simulated reader to make. Either way, see which figures the checks send to a person and "
            "whether the answer key agrees.\n" if hosted_ready() else
-           "- **Make a new W-2:** make your own W-2, tick mistakes for the reader to make, and see which checks "
-           "catch them. No model runs on this hosted page, so that reading is simulated and labeled as such.\n")
+           "- **Make a new W-2:** make your own W-2, drawn as a PDF, tick mistakes for the reader to make, and see "
+           "which checks catch them. No model runs on this hosted page, so that reading is simulated and "
+           "labeled as such.\n")
         + "- **Report card:** how the checks did on 20 test W-2s with known answers.")
 
 history = st.session_state.setdefault("history", read_history((ROOT / "history.csv").read_text()))

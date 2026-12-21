@@ -20,7 +20,7 @@ All W-2s, people and companies are made up. Not tax advice.
 
 1. Open the live app: https://w2-review.streamlit.app. Nothing to install.
 2. **Sample clients:** go through the four clients in order: **typical**, **new 2026 codes**, **teacher**, **invalid**. These replay answers recorded from real runs of the two models. Every figure shows its decision and why, and "What the model returned" shows the model's raw answer. Switch *Whose reading to check* to see Qwen3 8B's different mistakes on the same W-2, or (under **invalid**) the mistakes planted by hand.
-3. **Make a new W-2:** make your own W-2 (any kind, any payroll layout, this year or last, your own amounts), tick mistakes for the reader to make, and see which checks catch them. An answer key marks every figure the reading got wrong and whether it was caught. No model runs on the hosted app, so this reading is simulated and labeled as such: the correct reading plus the mistakes you tick, copied from what the real models did or planted. Run the app locally with Ollama and the real model reads your W-2 instead.
+3. **Make a new W-2:** make your own W-2 (any kind, any payroll layout, this year or last, your own amounts). The app draws it as a PDF in that payroll company's layout and pulls the text back out, and that text is what gets read, as with a W-2 downloaded from a payroll portal. You can download the PDF, or upload your own made-up W-2 PDF. Then pick who reads it: **Live AI**, a real open model (gpt-oss-20b on Groq's free tier, offered when the hosted app has a key, see below), or the **simulated reader**, which is not AI: it gives the correct reading plus the mistakes you tick, copied from what the real models did or planted. An answer key marks every figure the reading got wrong and whether the checks caught it.
    Try **Restaurant server**, tick *Box 1 given box 2's amount*, then untick the track record. The checks miss it, and the page says why.
 4. **Report card:** 20 test W-2s with known answers.
 5. Optional: run it locally (below), run the tests, or read `checks.py`, where every decision is made.
@@ -40,7 +40,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app replays the models' **recorded answers** from `runs/`, and the Make a new W-2 tab uses the simulated reader in `simulate.py`, so it works without a model. Command line:
+The app replays the models' **recorded answers** from `runs/`, and the Make a new W-2 tab uses the simulated reader in `simulate.py`, so it works without a model. It draws made-up W-2s as PDFs with `fpdf2` and pulls their text with `pypdf`. Command line:
 
 ```bash
 python cli.py samples/2_new_2026_codes                 # recorded Qwen3.5 4B answers
@@ -55,6 +55,12 @@ pip install -r requirements-dev.txt && python -m pytest
 1. Install [Ollama](https://ollama.com) and pull a model: `ollama pull qwen3.5:4b`
 2. `python run_model.py` reads every sample and test W-2 and saves the answers to `runs/<model>/`. Use `--model qwen3:8b` for another model.
 3. The app then also offers the live model: on the sample clients, and in Make a new W-2, where it reads the W-2 you made (about a minute on a laptop). You can edit the W-2's text first.
+
+### Let visitors run a real model on the hosted app (optional)
+
+1. Make a free key at console.groq.com (no card needed).
+2. In Streamlit Cloud, open the app's **Settings → Secrets** and add `GROQ_API_KEY = "..."`. Locally, put the same line in `.streamlit/secrets.toml`, which git ignores.
+3. The app then offers **Live AI**: `openai/gpt-oss-20b`, an open-weight model, on Groq's free tier, moving to `openai/gpt-oss-120b` when the first is at its limit (`[hosted]` in `config.toml`). The free tier allows about 10 readings a minute and 100 a day per model, and free tiers may keep what they're sent, so use made-up W-2s only. In a firm, the `[model]` slot runs locally instead and client W-2s never leave the office. Tests never call it: they use a stand-in.
 
 ### Use a paid model instead
 
@@ -112,14 +118,15 @@ Everything is in `config.toml`: tax year, rates and limits, tolerance, the confi
 - **The dropped-line check:** on the tip W-2, Qwen3.5 4B never returned the TP and TT lines. Nothing flagged a line the model left out, so the checks now compare box 12 codes printed on the page with the codes the model returned.
 - **Prompt v2 to v3:** the first Qwen3 8B run wrapped every number in an object, like `{"amount": 69087.42}`, because the schema allowed any value. The checks sent every figure to a person instead of guessing. The schema now types every field, and both models were run again.
 - **Making W-2s and planting mistakes on them:** ticking each mistake on made-up W-2s of every kind and layout (`tests/test_make.py`) found four gaps the 20 test W-2s hadn't shown. A look-alike code (DD read as D) passed when a D sat elsewhere on the same line. A number taken from the box next to it passed on Summit's two-box lines. A dropped box 12 line printed as "Code E: 2,400.00" went unnoticed. And junk read into box 14b drafted a message asking the client for a corrected W-2, though the form showed code 102. Each now has a check. The report card and the recorded samples didn't change, since the models didn't make these mistakes there.
+- **Reading the text pulled from a PDF:** every maker test now runs twice, on the W-2's text as typed and on the text pulled back out of its PDF (153 tests). Pulling text from a PDF turns table borders and double spaces into single spaces and drops blank table cells. Every planted mistake is still caught; on TipTrack, a teacher's blank box 4 now gets the false alarm that box 3 got before.
 
 ## What is real, mocked or left out
 
-- **Real:** the checks, review screen, track record updates, download, report card, W-2 maker and answer key, and the models' answers, which were recorded from real runs of Qwen3.5 4B and Qwen3 8B on a laptop (prompt w2-v3). The live model path in Make a new W-2 was run with Qwen3.5 4B: on a new tip W-2 it repeated its recorded mistakes (TP read as D, TT as T, a label in box 14b), and all five wrong figures were caught.
-- **Mocked or synthetic:** every W-2 is made up and given as text, standing in for a scanned PDF. The review history is made up. `samples/4_invalid/planted.json` holds mistakes planted by hand, labeled as such. The simulated reader in the Make a new W-2 tab (`simulate.py`) is not AI: it returns the correct reading plus the mistakes you tick, and the app labels it as simulated.
-- **Left out:** reading PDFs and photos directly, other forms (1099s), state boxes 15 to 20, saving the track record to a database, user accounts, and running the paid-model connections.
-- **Known limits:** when a form puts labels and values on different rows, models rarely quote both rows exactly, so those figures go to a person even when the value is right. The dropped-line check only works when a box 12 code is printed right before its amount. On TipTrack's table layout a quote covers the whole row, so a number from the next column passes the quote check and only the track record catches it. A blank box whose label ends a table row gets a false alarm. 20 test W-2s is a small sample.
+- **Real:** the checks, review screen, track record updates, download, report card, W-2 maker and answer key, the PDF step (each made-up W-2 is drawn as a PDF and its text pulled back out with `pypdf`; an uploaded PDF goes through the same step), and the models' answers, which were recorded from real runs of Qwen3.5 4B and Qwen3 8B on a laptop (prompt w2-v3). The live model path in Make a new W-2 was run with Qwen3.5 4B: on a new tip W-2 it repeated its recorded mistakes (TP read as D, TT as T, a label in box 14b), and all five wrong figures were caught.
+- **Mocked or synthetic:** every W-2 is made up. The sample clients and the 20 test W-2s are given as text, standing in for the text pulled from a PDF; the Make a new W-2 tab draws its W-2 as a PDF and reads the text pulled from it. The PDFs are drawn by the app in each payroll company's layout, not taken from real payroll systems. The review history is made up. `samples/4_invalid/planted.json` holds mistakes planted by hand, labeled as such. The simulated reader in the Make a new W-2 tab (`simulate.py`) is not AI: it returns the correct reading plus the mistakes you tick, and the app labels it as simulated.
+- **Left out:** scans and phone photos (no OCR: a PDF with no text layer is held, not guessed), other forms (1099s), state boxes 15 to 20, saving the track record to a database, user accounts, and running the paid-model connections.
+- **Known limits:** when a form puts labels and values on different rows, models rarely quote both rows exactly, so those figures go to a person even when the value is right. The dropped-line check only works when a box 12 code is printed right before its amount. On TipTrack's table layout a quote covers the whole row, so a number from the next column passes the quote check and only the track record catches it. A blank box in a table row gets a false alarm. The free hosted model allows about 100 readings a day per model, so a busy day can run out; the app then says so and nothing is guessed. 20 test W-2s is a small sample.
 
 ## Files
 
-`readers.py` the model slot · `checks.py` the checks · `app.py` web page · `cli.py` command line · `run_model.py` records a model's answers · `evaluate.py` report card · `make_w2s.py` makes the synthetic W-2s · `simulate.py` the simulated reader for Make a new W-2 · `config.toml` settings · `history.csv` made-up review history · `tests/`
+`readers.py` the model slot · `checks.py` the checks · `app.py` web page · `cli.py` command line · `run_model.py` records a model's answers · `evaluate.py` report card · `make_w2s.py` makes the synthetic W-2s · `w2_pdf.py` draws a W-2 as a PDF and pulls its text back out · `simulate.py` the simulated reader for Make a new W-2 · `config.toml` settings · `history.csv` made-up review history · `tests/`
