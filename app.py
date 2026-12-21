@@ -360,7 +360,8 @@ def show_maker(history):
     else:
         cache = st.session_state.setdefault("live_made", {})
         if (text, reader) not in cache:
-            with controls:
+            slot = controls.empty()                     # the button goes away once the reading is in
+            with slot.container():
                 go = st.button("Read it with AI", type="primary", key="make_read")
                 st.caption("Takes a few seconds." if reader == "hosted" else "Takes about a minute on a laptop.")
             if not go:
@@ -371,6 +372,7 @@ def show_maker(history):
                 except Exception as e:
                     st.error(failure(e))
                     return
+            slot.empty()
         (reading, model), done = cache[(text, reader)], []
         with controls, st.expander(f"What {model} returned"):
             st.json(reading if reading is not None else "no usable answer")

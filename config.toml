@@ -33,7 +33,7 @@ api_key_env = ""             # name of the environment variable holding a paid p
 # free tiers may keep what they're sent. In a firm, the [model] slot above runs locally instead.
 [hosted]
 provider = "openai_compatible"
-label = "Groq free tier"
+label = "Groq's free tier"
 base_url = "https://api.groq.com/openai/v1"
 api_key_env = "GROQ_API_KEY"
 names = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]  # tried in order; the next one is used if one is at its free limit
