@@ -1,0 +1,138 @@
+{
+ "1_typical/w2/brightline.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 84210.0,
+   "2": 9870,
+   "3": 90000.0,
+   "4": 5580.0,
+   "5": 90000.0,
+   "6": 1305.0,
+   "7": null
+  },
+  "box12": [
+   [
+    "D",
+    5790
+   ],
+   [
+    "DD",
+    7200
+   ]
+  ],
+  "box14b": null,
+  "employer": "Brightline Logistics Inc., 4400 Harbor Blvd, Costa Mesa CA 92626",
+  "prepared_by": "Northwind Payroll",
+  "layout": "northwind"
+ },
+ "1_typical/w2/lumen_books.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 11200.0,
+   "2": 980,
+   "3": 11200.0,
+   "4": 694.4,
+   "5": 11200.0,
+   "6": 162.4,
+   "7": null
+  },
+  "box12": [
+   [
+    "W",
+    1200
+   ]
+  ],
+  "box14b": null,
+  "employer": "Lumen Books LLC, 88 Main St, Irvine CA 92614",
+  "prepared_by": "Summit Payroll Services",
+  "layout": "summit"
+ },
+ "2_new_2026_codes/w2/cafe_solana.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 46800.0,
+   "2": 3120,
+   "3": 32600.0,
+   "4": 2901.6,
+   "5": 46800.0,
+   "6": 678.6,
+   "7": 14200
+  },
+  "box12": [
+   [
+    "TP",
+    14200
+   ],
+   [
+    "TT",
+    1150
+   ]
+  ],
+  "box14b": null,
+  "employer": "Cafe Solana Inc., 12 Ocean Ave, Laguna Beach CA 92651",
+  "prepared_by": "TipTrack Payroll",
+  "layout": "tiptrack"
+ },
+ "3_teacher/w2/riverbend_usd.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 70400.0,
+   "2": 6900,
+   "3": null,
+   "4": null,
+   "5": 78400.0,
+   "6": 1136.8,
+   "7": null
+  },
+  "box12": [],
+  "box14b": null,
+  "employer": "Riverbend Unified School District",
+  "prepared_by": "Harbor County Office of Education",
+  "layout": "county"
+ },
+ "4_invalid/w2/last_year.txt": {
+  "tax_year": 2025,
+  "boxes": {
+   "1": 49400.0,
+   "2": 4310,
+   "3": 52000.0,
+   "4": 3224.0,
+   "5": 52000.0,
+   "6": 754.0,
+   "7": null
+  },
+  "box12": [
+   [
+    "D",
+    2600
+   ]
+  ],
+  "box14b": null,
+  "employer": "Bayside Marine Supply, 210 Pier Ave, Newport Beach CA 92663",
+  "prepared_by": "Northwind Payroll",
+  "layout": "northwind"
+ },
+ "4_invalid/w2/bayside.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 51870.0,
+   "2": 4520,
+   "3": 54600.0,
+   "4": 3385.2,
+   "5": 54600.0,
+   "6": 791.7,
+   "7": null
+  },
+  "box12": [
+   [
+    "D",
+    2730
+   ]
+  ],
+  "box14b": null,
+  "employer": "Bayside Marine Supply, 210 Pier Ave, Newport Beach CA 92663",
+  "prepared_by": "Northwind Payroll",
+  "layout": "northwind"
+ },
+ "4_invalid/w2/scan_0412.txt": null
+}

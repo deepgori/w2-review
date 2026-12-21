@@ -1,0 +1,12 @@
+FORM W-2  2026  WAGE AND TAX STATEMENT
+EMPLOYER  Cafe Solana Inc.
+EMPLOYEE  Reese Huang
+1 Wages, tips, other comp. | 2 Federal income tax withheld | 3 Social security wages
+38,946.24 | 4,284.09 | 22,455.96
+4 Social security tax withheld | 5 Medicare wages and tips | 6 Medicare tax withheld
+2,414.67 | 38,946.24 | 564.72
+7 Social security tips | 12a | 12b
+16,490.28 | TP 16,490.28 | TT 1,654.27
+14b Tipped occupation code
+102
+Printed by TipTrack Payroll

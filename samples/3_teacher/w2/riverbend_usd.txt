@@ -1,0 +1,11 @@
+2026 W-2 Wage and Tax Statement
+Employer: Riverbend Unified School District
+Employee: Taylor Brooks
+Box 1 - Wages, tips, other compensation: 70,400.00
+Box 2 - Federal income tax withheld: 6,900.00
+Box 3 - Social security wages: 
+Box 4 - Social security tax withheld: 
+Box 5 - Medicare wages and tips: 78,400.00
+Box 6 - Medicare tax withheld: 1,136.80
+Box 14a - Other: CalSTRS 8,000.00
+Prepared by Harbor County Office of Education, payroll services

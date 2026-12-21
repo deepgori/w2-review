@@ -1,0 +1,64 @@
+{
+ "model": "qwen3.5:4b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 46.7,
+ "raw": "{\n  \"tax_year\": {\n    \"value\": 2026,\n    \"quote\": \"2026 W-2 Wage and Tax Statement\",\n    \"confidence\": 0.95\n  },\n  \"employer\": {\n    \"value\": \"Riverbend Unified School District\",\n    \"quote\": \"Employer: Riverbend Unified School District\",\n    \"confidence\": 0.98\n  },\n  \"prepared_by\": {\n    \"value\": \"Harbor County Office of Education, payroll services\",\n    \"quote\": \"Prepared by Harbor County Office of Education, payroll services\",\n    \"confidence\": 0.92\n  },\n  \"boxes\": {\n    \"1\": {\n      \"value\": 47165.79,\n      \"quote\": \"Box 1 - Wages, tips, other compensation: 47,165.79\",\n      \"confidence\": 0.98\n    },\n    \"2\": {\n      \"value\": 5188.24,\n      \"quote\": \"Box 2 - Federal income tax withheld: 5,188.24\",\n      \"confidence\": 0.98\n    },\n    \"3\": {\n      \"value\": null,\n      \"quote\": \"Box 3 - Social security wages:\",\n      \"confidence\": 0.95\n    },\n    \"4\": {\n      \"value\": null,\n      \"quote\": \"Box 4 - Social security tax withheld:\",\n      \"confidence\": 0.95\n    },\n    \"5\": {\n      \"value\": 52526.08,\n      \"quote\": \"Box 5 - Medicare wages and tips: 52,526.08\",\n      \"confidence\": 0.98\n    },\n    \"6\": {\n      \"value\": 761.63,\n      \"quote\": \"Box 6 - Medicare tax withheld: 761.63\",\n      \"confidence\": 0.98\n    },\n    \"7\": {\n      \"value\": null,\n      \"quote\": null,\n      \"confidence\": 0.0\n    }\n  },\n  \"box12\": [],\n  \"box14b\": null\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "2026 W-2 Wage and Tax Statement",
+   "confidence": 0.95
+  },
+  "employer": {
+   "value": "Riverbend Unified School District",
+   "quote": "Employer: Riverbend Unified School District",
+   "confidence": 0.98
+  },
+  "prepared_by": {
+   "value": "Harbor County Office of Education, payroll services",
+   "quote": "Prepared by Harbor County Office of Education, payroll services",
+   "confidence": 0.92
+  },
+  "boxes": {
+   "1": {
+    "value": 47165.79,
+    "quote": "Box 1 - Wages, tips, other compensation: 47,165.79",
+    "confidence": 0.98
+   },
+   "2": {
+    "value": 5188.24,
+    "quote": "Box 2 - Federal income tax withheld: 5,188.24",
+    "confidence": 0.98
+   },
+   "3": {
+    "value": null,
+    "quote": "Box 3 - Social security wages:",
+    "confidence": 0.95
+   },
+   "4": {
+    "value": null,
+    "quote": "Box 4 - Social security tax withheld:",
+    "confidence": 0.95
+   },
+   "5": {
+    "value": 52526.08,
+    "quote": "Box 5 - Medicare wages and tips: 52,526.08",
+    "confidence": 0.98
+   },
+   "6": {
+    "value": 761.63,
+    "quote": "Box 6 - Medicare tax withheld: 761.63",
+    "confidence": 0.98
+   },
+   "7": {
+    "value": null,
+    "quote": null,
+    "confidence": 0.0
+   }
+  },
+  "box12": [],
+  "box14b": null
+ },
+ "recorded_at": "2026-12-21T07:44:37+00:00"
+}

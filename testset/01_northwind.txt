@@ -1,0 +1,14 @@
+Form W-2 Wage and Tax Statement 2026
+Copy B - To Be Filed With Employee's FEDERAL Tax Return
+Employer's name, address, and ZIP code: Orbital Labs Inc.
+Employee's name: Avery Kim
+1 Wages, tips, other compensation  69,087.42
+2 Federal income tax withheld  7,599.62
+3 Social security wages  69,087.42
+4 Social security tax withheld  4,283.42
+5 Medicare wages and tips  69,087.42
+6 Medicare tax withheld  1,001.77
+7 Social security tips  
+12a W  1,500.00
+12b DD  9,600.00
+Prepared by Northwind Payroll

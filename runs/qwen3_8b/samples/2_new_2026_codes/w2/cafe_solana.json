@@ -1,0 +1,81 @@
+{
+ "model": "qwen3:8b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 64.3,
+ "raw": "{\n  \"tax_year\": {\"value\": 2026, \"quote\": \"2026\", \"confidence\": 0.9},\n  \"employer\": {\"value\": \"Cafe Solana Inc., 12 Ocean Ave, Laguna Beach CA 92651\", \"quote\": \"EMPLOYER  Cafe Solana Inc., 12 Ocean Ave, Laguna Beach CA 92651\", \"confidence\": 0.9},\n  \"prepared_by\": {\"value\": \"TipTrack Payroll\", \"quote\": \"Printed by TipTrack Payroll\", \"confidence\": 0.9},\n  \"box14b\": {\"value\": \"Tipped occupation code\", \"quote\": \"14b Tipped occupation code\", \"confidence\": 0.9},\n  \"boxes\": {\n    \"1\": {\"value\": 46800.0, \"quote\": \"1 Wages, tips, other comp. 46,800.00\", \"confidence\": 0.9},\n    \"2\": {\"value\": 3120.0, \"quote\": \"2 Federal income tax withheld 3,120.00\", \"confidence\": 0.9},\n    \"3\": {\"value\": 32600.0, \"quote\": \"3 Social security wages 32,600.00\", \"confidence\": 0.9},\n    \"4\": {\"value\": 2901.6, \"quote\": \"4 Social security tax withheld 2,901.60\", \"confidence\": 0.9},\n    \"5\": {\"value\": 46800.0, \"quote\": \"5 Medicare wages and tips 46,800.00\", \"confidence\": 0.9},\n    \"6\": {\"value\": 678.6, \"quote\": \"6 Medicare tax withheld 678.60\", \"confidence\": 0.9},\n    \"7\": {\"value\": 14200.0, \"quote\": \"7 Social security tips 14,200.00\", \"confidence\": 0.9}\n  },\n  \"box12\": [\n    {\"code\": \"a\", \"amount\": 14200.0, \"quote\": \"12a TP 14,200.00\", \"confidence\": 0.9},\n    {\"code\": \"b\", \"amount\": 1150.0, \"quote\": \"12b TT 1,150.00\", \"confidence\": 0.9}\n  ]\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "2026",
+   "confidence": 0.9
+  },
+  "employer": {
+   "value": "Cafe Solana Inc., 12 Ocean Ave, Laguna Beach CA 92651",
+   "quote": "EMPLOYER  Cafe Solana Inc., 12 Ocean Ave, Laguna Beach CA 92651",
+   "confidence": 0.9
+  },
+  "prepared_by": {
+   "value": "TipTrack Payroll",
+   "quote": "Printed by TipTrack Payroll",
+   "confidence": 0.9
+  },
+  "box14b": {
+   "value": "Tipped occupation code",
+   "quote": "14b Tipped occupation code",
+   "confidence": 0.9
+  },
+  "boxes": {
+   "1": {
+    "value": 46800.0,
+    "quote": "1 Wages, tips, other comp. 46,800.00",
+    "confidence": 0.9
+   },
+   "2": {
+    "value": 3120.0,
+    "quote": "2 Federal income tax withheld 3,120.00",
+    "confidence": 0.9
+   },
+   "3": {
+    "value": 32600.0,
+    "quote": "3 Social security wages 32,600.00",
+    "confidence": 0.9
+   },
+   "4": {
+    "value": 2901.6,
+    "quote": "4 Social security tax withheld 2,901.60",
+    "confidence": 0.9
+   },
+   "5": {
+    "value": 46800.0,
+    "quote": "5 Medicare wages and tips 46,800.00",
+    "confidence": 0.9
+   },
+   "6": {
+    "value": 678.6,
+    "quote": "6 Medicare tax withheld 678.60",
+    "confidence": 0.9
+   },
+   "7": {
+    "value": 14200.0,
+    "quote": "7 Social security tips 14,200.00",
+    "confidence": 0.9
+   }
+  },
+  "box12": [
+   {
+    "code": "a",
+    "amount": 14200.0,
+    "quote": "12a TP 14,200.00",
+    "confidence": 0.9
+   },
+   {
+    "code": "b",
+    "amount": 1150.0,
+    "quote": "12b TT 1,150.00",
+    "confidence": 0.9
+   }
+  ]
+ },
+ "recorded_at": "2026-12-21T07:06:09+00:00"
+}

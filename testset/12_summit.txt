@@ -1,0 +1,9 @@
+W-2 Wage and Tax Statement | Tax year 2026
+Employer name: Silverline Realty
+Employee name: Logan Reyes
+1 Wages, tips, other comp. 123,356.12      2 Federal income tax withheld 13,569.17
+3 Social security wages 123,356.12      4 Social security tax withheld 7,648.08
+5 Medicare wages and tips 123,356.12      6 Medicare tax withheld 1,788.66
+7 Social security tips       8 Allocated tips
+12a W 1,500.00    12b DD 7,200.00
+Summit Payroll Services - Employee copy

@@ -1,0 +1,10 @@
+2026 Form W-2
+Employer: Harbor Light Hotel
+Employee: Tatum Liu
+Wages, tips, other compensation (box 1): 75475.24
+Federal income tax withheld (box 2): 8302.28
+Social security wages (box 3): 84228.05
+Social security tax withheld (box 4): 5222.14
+Medicare wages and tips (box 5): 84228.05
+Medicare tax withheld (box 6): 1221.31
+Box 12: D 8752.81; W 1500.00; DD 9600.00

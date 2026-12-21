@@ -1,0 +1,115 @@
+# Which numbers on this W-2 need a person?
+
+An AI model reads a W-2 and its numbers flow into a tax return. When the model misreads one, the wrong number looks normal, and later checks compare the return with the same wrong number. Reviewers either check every figure, which is slow, or trust the model's confidence, which misses confident mistakes.
+
+This prototype decides, figure by figure, which numbers a person should check:
+
+- **The model reads** each box and quotes the text it read it from.
+- **Code checks every number** four ways: the quote, the form's own math, the payroll layout's track record, and this year's rules.
+- **A person checks** only what's flagged. Everything else is accepted with its reason.
+
+The brief says no paid service is required, so the prototype uses a free open-source model, **Qwen3.5 4B**, running locally through Ollama. That also keeps the W-2s on the machine. The model is a swappable part: OpenAI, Gemini or Anthropic is one setting in `config.toml`, and any model has to pass the same report card first. Those connections are written but weren't run, since no paid service was used. A second open-source model, Qwen3 8B, was run the same way to show a swap: it makes different mistakes, and the same checks catch them.
+
+All W-2s, people and companies are made up. Not tax advice.
+
+## Try it in 15 minutes
+
+1. Open the live app: [LIVE APP LINK]. Nothing to install. It replays the models' recorded answers.
+2. Go through the four clients in order: **typical**, **new 2026 codes**, **teacher**, **invalid**. Every figure shows its decision and why, and "What the model returned" shows the model's raw answer.
+3. Switch *Whose reading to check* to see Qwen3 8B's different mistakes on the same W-2, or (under **invalid**) the mistakes planted by hand.
+4. Scroll to the report card at the bottom: 20 test W-2s with known answers.
+5. Optional: run it locally (below), run the tests, or read `checks.py`, where every decision is made.
+
+## Run it
+
+Needs Python 3.11 or newer (tested on 3.12). No API key or paid service.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The app replays the models' **recorded answers** from `runs/`, so it works without a model. Command line:
+
+```bash
+python cli.py samples/2_new_2026_codes                 # recorded Qwen3.5 4B answers
+python cli.py samples/2_new_2026_codes --run qwen3_8b  # recorded Qwen3 8B answers
+python cli.py samples/4_invalid --run planted          # mistakes planted by hand
+python evaluate.py                                     # the report card below
+pip install -r requirements-dev.txt && python -m pytest
+```
+
+### Run a model live (optional)
+
+1. Install [Ollama](https://ollama.com) and pull a model: `ollama pull qwen3.5:4b`
+2. `python run_model.py` reads every sample and test W-2 and saves the answers to `runs/<model>/`. Use `--model qwen3:8b` for another model.
+3. The app then also offers "Live model from config.toml".
+
+### Use a paid model instead
+
+Change `[model]` in `config.toml`, for example `provider = "openai_compatible"` with the provider's URL, model name and the name of the environment variable holding the key. OpenAI, Gemini and other OpenAI-style APIs work this way, and `provider = "anthropic"` uses Anthropic's SDK (`pip install anthropic`). Run `python run_model.py` and `python evaluate.py` before switching: **a new model has to pass the same test W-2s first.** These connections are written but weren't run against the paid services.
+
+## Samples and expected results
+
+| Sample | What it shows | Expected result (recorded Qwen3.5 4B answers) |
+|---|---|---|
+| `1_typical` | Two W-2s from payroll layouts with a long, clean track record | **1 of 23 figures** goes to a person: box 12 on the Summit layout, which was wrong 4 of 120 times before. The rest are accepted |
+| `2_new_2026_codes` | A restaurant W-2 from a layout never seen before, with the new 2026 codes for tips (TP) and overtime (TT). Box 14b is blank on the form | **12 of 14** go to a person. The model read the tips as code D (401(k) savings) and the overtime as code T (adoption benefits), and put the box label in box 14b. The checks flag both wrong codes, the TP and TT lines it never returned, the invalid box 14b and the new layout, and suggest asking the employer for a corrected W-2 |
+| `3_teacher` | A California teacher's W-2: boxes 3 and 4 are blank because the job isn't covered by Social Security | **0 of 10** go to a person, plus a note for the preparer. The blanks aren't treated as errors |
+| `4_invalid` | Last year's W-2, an unreadable scan, and (with `--run planted`) a W-2 read with five planted mistakes | Last year's W-2 and the scan are **held**, with a message for the client. All five planted mistakes go to a person, plus the real code D line the wrong code stood in for |
+
+## How it decides
+
+For each figure the model read (`checks.py`):
+
+1. **Quote:** the quoted text must be in the W-2, name the right box and show the number. A blank box whose quote shows a number is flagged. A box 12 line on the page (a code right before an amount) that the model never returned is added as a figure for a person.
+2. **The form's own math:** box 4 must be 6.2% of boxes 3 + 7, up to the 2026 limit of $184,500. Box 6 must be 1.45% of box 5, plus 0.9% above $200,000. When a pair doesn't fit, both boxes go to a person. Blank boxes 3 and 4 with Medicare present are a known pattern, not an error.
+3. **Track record:** a payroll layout is new until people have checked 5 of its W-2s, and a box that was wrong more than 2% of the time keeps being checked. A random 2% of accepted figures is also checked, so the record stays honest. The history in `history.csv` is made up.
+4. **This year's rules:** the tax year, valid box 12 codes, and the codes new on 2026 W-2s (TP tips, TT overtime, TA). Tips without a 3-digit occupation code in box 14b mean asking the employer for a corrected W-2. A code of 000 means the tips don't count toward the tips deduction.
+
+The model's own confidence is used too, but the report card shows how little it catches on its own.
+
+Each figure ends up ✅ accepted, ➖ blank or 🟡 check, with its reasons. The download records what the model read, the final value, and whether the checks or a person decided.
+
+## Report card
+
+`python evaluate.py` grades each model's recorded answers on the 20 test W-2s against `testset/answers.json`. Full output is in [EVAL_RESULTS.md](EVAL_RESULTS.md).
+
+| Model | How figures are chosen for a person | Misread | Caught | Sent to a person |
+|---|---|---|---|---|
+| Qwen3.5 4B | All checks | 19 of 224 | **19** | 81 (36%) |
+| | Without the track record | | **19** | 41 (18%) |
+| | The model's confidence only (below 0.80) | | **0** | 0 |
+| Qwen3 8B | All checks | 33 of 225 | **33** | 96 (43%) |
+| | Without the track record | | **33** | 61 (27%) |
+| | The model's confidence only (below 0.80) | | **0** | 0 |
+
+What it shows:
+
+- **Both models read every dollar amount in boxes 1 to 7 correctly.** Every mistake was a box 12 code or box 14b: look-alike codes (DD read as D, TT read as T), codes taken from the "12a" and "12b" labels, and labels or other text put in box 14b. Codes matter: TP and TT drive the new tips and overtime deductions.
+- **Confidence didn't help.** Every mistake came with a confidence of 0.85 to 1.0, so a confidence cut-off caught none.
+- **The quote, page and rule checks caught every mistake on their own.** The track record added 35 to 40 figures for a person without catching anything extra. Its job is the mistake those checks can't see, a wrong value that is quoted and fits the math, and these models didn't make one here. Measuring that on real W-2s comes first. If it doesn't happen, the track record should go.
+- **The math checks didn't fire on a real mistake either**, because the dollar amounts were right. They catch the planted swapped digits, and would matter more on scans.
+
+## Changing the rules
+
+Everything is in `config.toml`: tax year, rates and limits, tolerance, the confidence cut-off, how many checks make a layout trusted, the error rate that keeps a box under review, the spot-check rate, box 12 codes, and which codes are new this year. Next year, update the limits and clear `new_box12_codes`.
+
+## What testing changed
+
+- **Prompt v1 to v2:** the first prompt let the model quote bare numbers like "70,400.00". That proves the number is on the page, but not that it belongs to that box. Quotes now include the box label, and the checks require it.
+- **The dropped-line check:** on the tip W-2, Qwen3.5 4B never returned the TP and TT lines. Nothing flagged a line the model left out, so the checks now compare box 12 codes printed on the page with the codes the model returned.
+- **Prompt v2 to v3:** the first Qwen3 8B run wrapped every number in an object, like `{"amount": 69087.42}`, because the schema allowed any value. The checks sent every figure to a person instead of guessing. The schema now types every field, and both models were run again.
+
+## What is real, mocked or left out
+
+- **Real:** the checks, review screen, track record updates, download, report card, and the models' answers, which were recorded from real runs of Qwen3.5 4B and Qwen3 8B on a laptop (prompt w2-v3).
+- **Mocked or synthetic:** every W-2 is made up and given as text, standing in for a scanned PDF. The review history is made up. `samples/4_invalid/planted.json` holds mistakes planted by hand, labeled as such.
+- **Left out:** reading PDFs and photos directly, other forms (1099s), state boxes 15 to 20, saving the track record to a database, user accounts, and running the paid-model connections.
+- **Known limits:** when a form puts labels and values on different rows, models rarely quote both rows exactly, so those figures go to a person even when the value is right. The dropped-line check only works when a box 12 code is printed right before its amount. 20 test W-2s is a small sample.
+
+## Files
+
+`readers.py` the model slot · `checks.py` the checks · `app.py` web page · `cli.py` command line · `run_model.py` records a model's answers · `evaluate.py` report card · `make_w2s.py` makes the synthetic W-2s · `config.toml` settings · `history.csv` made-up review history · `tests/`

@@ -1,0 +1,10 @@
+2026 Form W-2
+Employer: Redwood Grocers
+Employee: Sage Flores
+Wages, tips, other compensation (box 1): 106165.61
+Federal income tax withheld (box 2): 11678.22
+Social security wages (box 3): 118161.79
+Social security tax withheld (box 4): 7326.03
+Medicare wages and tips (box 5): 118161.79
+Medicare tax withheld (box 6): 1713.35
+Box 12: D 11996.18; DD 7200.00

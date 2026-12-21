@@ -1,0 +1,14 @@
+Form W-2 Wage and Tax Statement 2026
+Copy B - To Be Filed With Employee's FEDERAL Tax Return
+Employer's name, address, and ZIP code: Silverline Realty
+Employee's name: Finley Cruz
+1 Wages, tips, other compensation  85,509.64
+2 Federal income tax withheld  9,406.06
+3 Social security wages  91,082.60
+4 Social security tax withheld  5,647.12
+5 Medicare wages and tips  91,082.60
+6 Medicare tax withheld  1,320.70
+7 Social security tips  
+12a D  5,572.96
+12b DD  9,600.00
+Prepared by Northwind Payroll

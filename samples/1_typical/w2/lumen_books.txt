@@ -1,0 +1,9 @@
+W-2 Wage and Tax Statement | Tax year 2026
+Employer name: Lumen Books LLC, 88 Main St, Irvine CA 92614
+Employee name: Alex Moreno
+1 Wages, tips, other comp. 11,200.00      2 Federal income tax withheld 980.00
+3 Social security wages 11,200.00      4 Social security tax withheld 694.40
+5 Medicare wages and tips 11,200.00      6 Medicare tax withheld 162.40
+7 Social security tips       8 Allocated tips
+12a W 1,200.00
+Summit Payroll Services - Employee copy

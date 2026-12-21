@@ -1,0 +1,81 @@
+{
+ "model": "qwen3.5:4b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 59.3,
+ "raw": "{\n  \"tax_year\": {\n    \"value\": 2026,\n    \"quote\": \"Tax year 2026\",\n    \"confidence\": 0.95\n  },\n  \"employer\": {\n    \"value\": \"Coastline Clinics\",\n    \"quote\": \"Employer name: Coastline Clinics\",\n    \"confidence\": 0.98\n  },\n  \"prepared_by\": {\n    \"value\": \"Summit Payroll Services\",\n    \"quote\": \"Summit Payroll Services - Employee copy\",\n    \"confidence\": 0.92\n  },\n  \"boxes\": {\n    \"1\": {\n      \"value\": 200375.05,\n      \"quote\": \"1 Wages, tips, other comp. 200,375.05\",\n      \"confidence\": 0.98\n    },\n    \"2\": {\n      \"value\": 22041.26,\n      \"quote\": \"2 Federal income tax withheld 22,041.26\",\n      \"confidence\": 0.98\n    },\n    \"3\": {\n      \"value\": 184500.0,\n      \"quote\": \"3 Social security wages 184,500.00\",\n      \"confidence\": 0.98\n    },\n    \"4\": {\n      \"value\": 11439.0,\n      \"quote\": \"4 Social security tax withheld 11,439.00\",\n      \"confidence\": 0.98\n    },\n    \"5\": {\n      \"value\": 223038.95,\n      \"quote\": \"5 Medicare wages and tips 223,038.95\",\n      \"confidence\": 0.98\n    },\n    \"6\": {\n      \"value\": 3441.42,\n      \"quote\": \"6 Medicare tax withheld 3,441.42\",\n      \"confidence\": 0.98\n    },\n    \"7\": {\n      \"value\": null,\n      \"quote\": \"7 Social security tips\",\n      \"confidence\": 0.95\n    }\n  },\n  \"box12\": [\n    {\n      \"code\": \"D\",\n      \"amount\": 22663.9,\n      \"quote\": \"12a D 22,663.90\",\n      \"confidence\": 0.94\n    },\n    {\n      \"code\": \"DD\",\n      \"amount\": 9600.0,\n      \"quote\": \"12b DD 9,600.00\",\n      \"confidence\": 0.94\n    }\n  ],\n  \"box14b\": {\n    \"value\": null,\n    \"quote\": null,\n    \"confidence\": 0.0\n  }\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "Tax year 2026",
+   "confidence": 0.95
+  },
+  "employer": {
+   "value": "Coastline Clinics",
+   "quote": "Employer name: Coastline Clinics",
+   "confidence": 0.98
+  },
+  "prepared_by": {
+   "value": "Summit Payroll Services",
+   "quote": "Summit Payroll Services - Employee copy",
+   "confidence": 0.92
+  },
+  "boxes": {
+   "1": {
+    "value": 200375.05,
+    "quote": "1 Wages, tips, other comp. 200,375.05",
+    "confidence": 0.98
+   },
+   "2": {
+    "value": 22041.26,
+    "quote": "2 Federal income tax withheld 22,041.26",
+    "confidence": 0.98
+   },
+   "3": {
+    "value": 184500.0,
+    "quote": "3 Social security wages 184,500.00",
+    "confidence": 0.98
+   },
+   "4": {
+    "value": 11439.0,
+    "quote": "4 Social security tax withheld 11,439.00",
+    "confidence": 0.98
+   },
+   "5": {
+    "value": 223038.95,
+    "quote": "5 Medicare wages and tips 223,038.95",
+    "confidence": 0.98
+   },
+   "6": {
+    "value": 3441.42,
+    "quote": "6 Medicare tax withheld 3,441.42",
+    "confidence": 0.98
+   },
+   "7": {
+    "value": null,
+    "quote": "7 Social security tips",
+    "confidence": 0.95
+   }
+  },
+  "box12": [
+   {
+    "code": "D",
+    "amount": 22663.9,
+    "quote": "12a D 22,663.90",
+    "confidence": 0.94
+   },
+   {
+    "code": "DD",
+    "amount": 9600.0,
+    "quote": "12b DD 9,600.00",
+    "confidence": 0.94
+   }
+  ],
+  "box14b": {
+   "value": null,
+   "quote": null,
+   "confidence": 0.0
+  }
+ },
+ "recorded_at": "2026-12-21T07:41:52+00:00"
+}

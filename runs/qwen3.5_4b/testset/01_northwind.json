@@ -1,0 +1,81 @@
+{
+ "model": "qwen3.5:4b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 53.8,
+ "raw": "{\n  \"tax_year\": {\n    \"value\": 2026,\n    \"quote\": \"Form W-2 Wage and Tax Statement 2026\",\n    \"confidence\": 0.95\n  },\n  \"employer\": {\n    \"value\": \"Orbital Labs Inc.\",\n    \"quote\": \"Employer's name, address, and ZIP code: Orbital Labs Inc.\",\n    \"confidence\": 0.98\n  },\n  \"prepared_by\": {\n    \"value\": \"Northwind Payroll\",\n    \"quote\": \"Prepared by Northwind Payroll\",\n    \"confidence\": 0.95\n  },\n  \"boxes\": {\n    \"1\": {\n      \"value\": 69087.42,\n      \"quote\": \"1 Wages, tips, other compensation  69,087.42\",\n      \"confidence\": 0.99\n    },\n    \"2\": {\n      \"value\": 7599.62,\n      \"quote\": \"2 Federal income tax withheld  7,599.62\",\n      \"confidence\": 0.99\n    },\n    \"3\": {\n      \"value\": 69087.42,\n      \"quote\": \"3 Social security wages  69,087.42\",\n      \"confidence\": 0.99\n    },\n    \"4\": {\n      \"value\": 4283.42,\n      \"quote\": \"4 Social security tax withheld  4,283.42\",\n      \"confidence\": 0.99\n    },\n    \"5\": {\n      \"value\": 69087.42,\n      \"quote\": \"5 Medicare wages and tips  69,087.42\",\n      \"confidence\": 0.99\n    },\n    \"6\": {\n      \"value\": 1001.77,\n      \"quote\": \"6 Medicare tax withheld  1,001.77\",\n      \"confidence\": 0.99\n    },\n    \"7\": {\n      \"value\": null,\n      \"quote\": \"7 Social security tips\",\n      \"confidence\": 0.85\n    }\n  },\n  \"box12\": [\n    {\n      \"code\": \"W\",\n      \"amount\": 1500.0,\n      \"quote\": \"12a W  1,500.00\",\n      \"confidence\": 0.95\n    },\n    {\n      \"code\": \"D\",\n      \"amount\": 9600.0,\n      \"quote\": \"12b DD  9,600.00\",\n      \"confidence\": 0.95\n    }\n  ],\n  \"box14b\": {\n    \"value\": null,\n    \"quote\": null,\n    \"confidence\": 0.0\n  }\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "Form W-2 Wage and Tax Statement 2026",
+   "confidence": 0.95
+  },
+  "employer": {
+   "value": "Orbital Labs Inc.",
+   "quote": "Employer's name, address, and ZIP code: Orbital Labs Inc.",
+   "confidence": 0.98
+  },
+  "prepared_by": {
+   "value": "Northwind Payroll",
+   "quote": "Prepared by Northwind Payroll",
+   "confidence": 0.95
+  },
+  "boxes": {
+   "1": {
+    "value": 69087.42,
+    "quote": "1 Wages, tips, other compensation  69,087.42",
+    "confidence": 0.99
+   },
+   "2": {
+    "value": 7599.62,
+    "quote": "2 Federal income tax withheld  7,599.62",
+    "confidence": 0.99
+   },
+   "3": {
+    "value": 69087.42,
+    "quote": "3 Social security wages  69,087.42",
+    "confidence": 0.99
+   },
+   "4": {
+    "value": 4283.42,
+    "quote": "4 Social security tax withheld  4,283.42",
+    "confidence": 0.99
+   },
+   "5": {
+    "value": 69087.42,
+    "quote": "5 Medicare wages and tips  69,087.42",
+    "confidence": 0.99
+   },
+   "6": {
+    "value": 1001.77,
+    "quote": "6 Medicare tax withheld  1,001.77",
+    "confidence": 0.99
+   },
+   "7": {
+    "value": null,
+    "quote": "7 Social security tips",
+    "confidence": 0.85
+   }
+  },
+  "box12": [
+   {
+    "code": "W",
+    "amount": 1500.0,
+    "quote": "12a W  1,500.00",
+    "confidence": 0.95
+   },
+   {
+    "code": "D",
+    "amount": 9600.0,
+    "quote": "12b DD  9,600.00",
+    "confidence": 0.95
+   }
+  ],
+  "box14b": {
+   "value": null,
+   "quote": null,
+   "confidence": 0.0
+  }
+ },
+ "recorded_at": "2026-12-21T07:33:02+00:00"
+}

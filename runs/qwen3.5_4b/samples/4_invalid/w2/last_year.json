@@ -1,0 +1,71 @@
+{
+ "model": "qwen3.5:4b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 50.3,
+ "raw": "{\n  \"tax_year\": {\n    \"value\": 2025,\n    \"quote\": \"Form W-2 Wage and Tax Statement 2025\",\n    \"confidence\": 0.95\n  },\n  \"employer\": {\n    \"value\": \"Bayside Marine Supply\",\n    \"quote\": \"Employer's name, address, and ZIP code: Bayside Marine Supply, 210 Pier Ave, Newport Beach CA 92663\",\n    \"confidence\": 0.98\n  },\n  \"prepared_by\": {\n    \"value\": \"Northwind Payroll\",\n    \"quote\": \"Prepared by Northwind Payroll\",\n    \"confidence\": 0.95\n  },\n  \"boxes\": {\n    \"1\": {\n      \"value\": 49400.0,\n      \"quote\": \"1 Wages, tips, other compensation  49,400.00\",\n      \"confidence\": 0.98\n    },\n    \"2\": {\n      \"value\": 4310.0,\n      \"quote\": \"2 Federal income tax withheld  4,310.00\",\n      \"confidence\": 0.98\n    },\n    \"3\": {\n      \"value\": 52000.0,\n      \"quote\": \"3 Social security wages  52,000.00\",\n      \"confidence\": 0.98\n    },\n    \"4\": {\n      \"value\": 3224.0,\n      \"quote\": \"4 Social security tax withheld  3,224.00\",\n      \"confidence\": 0.98\n    },\n    \"5\": {\n      \"value\": 52000.0,\n      \"quote\": \"5 Medicare wages and tips  52,000.00\",\n      \"confidence\": 0.98\n    },\n    \"6\": {\n      \"value\": 754.0,\n      \"quote\": \"6 Medicare tax withheld  754.00\",\n      \"confidence\": 0.98\n    },\n    \"7\": {\n      \"value\": null,\n      \"quote\": \"7 Social security tips\",\n      \"confidence\": 0.9\n    }\n  },\n  \"box12\": [\n    {\n      \"code\": \"D\",\n      \"amount\": 2600.0,\n      \"quote\": \"12a D  2,600.00\",\n      \"confidence\": 0.95\n    }\n  ],\n  \"box14b\": null\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2025,
+   "quote": "Form W-2 Wage and Tax Statement 2025",
+   "confidence": 0.95
+  },
+  "employer": {
+   "value": "Bayside Marine Supply",
+   "quote": "Employer's name, address, and ZIP code: Bayside Marine Supply, 210 Pier Ave, Newport Beach CA 92663",
+   "confidence": 0.98
+  },
+  "prepared_by": {
+   "value": "Northwind Payroll",
+   "quote": "Prepared by Northwind Payroll",
+   "confidence": 0.95
+  },
+  "boxes": {
+   "1": {
+    "value": 49400.0,
+    "quote": "1 Wages, tips, other compensation  49,400.00",
+    "confidence": 0.98
+   },
+   "2": {
+    "value": 4310.0,
+    "quote": "2 Federal income tax withheld  4,310.00",
+    "confidence": 0.98
+   },
+   "3": {
+    "value": 52000.0,
+    "quote": "3 Social security wages  52,000.00",
+    "confidence": 0.98
+   },
+   "4": {
+    "value": 3224.0,
+    "quote": "4 Social security tax withheld  3,224.00",
+    "confidence": 0.98
+   },
+   "5": {
+    "value": 52000.0,
+    "quote": "5 Medicare wages and tips  52,000.00",
+    "confidence": 0.98
+   },
+   "6": {
+    "value": 754.0,
+    "quote": "6 Medicare tax withheld  754.00",
+    "confidence": 0.98
+   },
+   "7": {
+    "value": null,
+    "quote": "7 Social security tips",
+    "confidence": 0.9
+   }
+  },
+  "box12": [
+   {
+    "code": "D",
+    "amount": 2600.0,
+    "quote": "12a D  2,600.00",
+    "confidence": 0.95
+   }
+  ],
+  "box14b": null
+ },
+ "recorded_at": "2026-12-21T07:31:48+00:00"
+}

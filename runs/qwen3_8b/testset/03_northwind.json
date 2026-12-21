@@ -1,0 +1,75 @@
+{
+ "model": "qwen3:8b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 49.2,
+ "raw": "{\n  \"tax_year\": {\"value\": 2026, \"quote\": \"2026\", \"confidence\": 0.9},\n  \"employer\": {\"value\": \"Pacific Crest Dental\", \"quote\": \"Pacific Crest Dental\", \"confidence\": 0.9},\n  \"prepared_by\": {\"value\": \"Northwind Payroll\", \"quote\": \"Northwind Payroll\", \"confidence\": 0.9},\n  \"box14b\": {\"value\": \"12a DD\", \"quote\": \"12a DD\", \"confidence\": 0.9},\n  \"boxes\": {\n    \"1\": {\"value\": 218183.14, \"quote\": \"1 Wages, tips, other compensation  218,183.14\", \"confidence\": 0.9},\n    \"2\": {\"value\": 24000.15, \"quote\": \"2 Federal income tax withheld  24,000.15\", \"confidence\": 0.9},\n    \"3\": {\"value\": 184500.00, \"quote\": \"3 Social security wages  184,500.00\", \"confidence\": 0.9},\n    \"4\": {\"value\": 11439.00, \"quote\": \"4 Social security tax withheld  11,439.00\", \"confidence\": 0.9},\n    \"5\": {\"value\": 218183.14, \"quote\": \"5 Medicare wages and tips  218,183.14\", \"confidence\": 0.9},\n    \"6\": {\"value\": 3327.30, \"quote\": \"6 Medicare tax withheld  3,327.30\", \"confidence\": 0.9},\n    \"7\": {\"value\": null, \"quote\": \"7 Social security tips\", \"confidence\": 0.9}\n  },\n  \"box12\": [\n    {\n      \"code\": \"D\",\n      \"amount\": 9600.00,\n      \"quote\": \"12a DD  9,600.00\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "2026",
+   "confidence": 0.9
+  },
+  "employer": {
+   "value": "Pacific Crest Dental",
+   "quote": "Pacific Crest Dental",
+   "confidence": 0.9
+  },
+  "prepared_by": {
+   "value": "Northwind Payroll",
+   "quote": "Northwind Payroll",
+   "confidence": 0.9
+  },
+  "box14b": {
+   "value": "12a DD",
+   "quote": "12a DD",
+   "confidence": 0.9
+  },
+  "boxes": {
+   "1": {
+    "value": 218183.14,
+    "quote": "1 Wages, tips, other compensation  218,183.14",
+    "confidence": 0.9
+   },
+   "2": {
+    "value": 24000.15,
+    "quote": "2 Federal income tax withheld  24,000.15",
+    "confidence": 0.9
+   },
+   "3": {
+    "value": 184500.0,
+    "quote": "3 Social security wages  184,500.00",
+    "confidence": 0.9
+   },
+   "4": {
+    "value": 11439.0,
+    "quote": "4 Social security tax withheld  11,439.00",
+    "confidence": 0.9
+   },
+   "5": {
+    "value": 218183.14,
+    "quote": "5 Medicare wages and tips  218,183.14",
+    "confidence": 0.9
+   },
+   "6": {
+    "value": 3327.3,
+    "quote": "6 Medicare tax withheld  3,327.30",
+    "confidence": 0.9
+   },
+   "7": {
+    "value": null,
+    "quote": "7 Social security tips",
+    "confidence": 0.9
+   }
+  },
+  "box12": [
+   {
+    "code": "D",
+    "amount": 9600.0,
+    "quote": "12a DD  9,600.00",
+    "confidence": 0.9
+   }
+  ]
+ },
+ "recorded_at": "2026-12-21T07:11:22+00:00"
+}

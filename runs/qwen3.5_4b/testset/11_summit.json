@@ -1,0 +1,81 @@
+{
+ "model": "qwen3.5:4b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 59.3,
+ "raw": "{\n  \"tax_year\": {\n    \"value\": 2026,\n    \"quote\": \"Tax year 2026\",\n    \"confidence\": 0.95\n  },\n  \"employer\": {\n    \"value\": \"Silverline Realty\",\n    \"quote\": \"Employer name: Silverline Realty\",\n    \"confidence\": 0.98\n  },\n  \"prepared_by\": {\n    \"value\": \"Summit Payroll Services\",\n    \"quote\": \"Summit Payroll Services - Employee copy\",\n    \"confidence\": 0.92\n  },\n  \"boxes\": {\n    \"1\": {\n      \"value\": 115322.55,\n      \"quote\": \"1 Wages, tips, other comp. 115,322.55\",\n      \"confidence\": 0.98\n    },\n    \"2\": {\n      \"value\": 12685.48,\n      \"quote\": \"2 Federal income tax withheld 12,685.48\",\n      \"confidence\": 0.98\n    },\n    \"3\": {\n      \"value\": 120127.66,\n      \"quote\": \"3 Social security wages 120,127.66\",\n      \"confidence\": 0.98\n    },\n    \"4\": {\n      \"value\": 7447.91,\n      \"quote\": \"4 Social security tax withheld 7,447.91\",\n      \"confidence\": 0.98\n    },\n    \"5\": {\n      \"value\": 120127.66,\n      \"quote\": \"5 Medicare wages and tips 120,127.66\",\n      \"confidence\": 0.98\n    },\n    \"6\": {\n      \"value\": 1741.85,\n      \"quote\": \"6 Medicare tax withheld 1,741.85\",\n      \"confidence\": 0.98\n    },\n    \"7\": {\n      \"value\": null,\n      \"quote\": \"7 Social security tips\",\n      \"confidence\": 0.95\n    }\n  },\n  \"box12\": [\n    {\n      \"code\": \"D\",\n      \"amount\": 4805.11,\n      \"quote\": \"12a D 4,805.11\",\n      \"confidence\": 0.96\n    },\n    {\n      \"code\": \"DD\",\n      \"amount\": 9600.0,\n      \"quote\": \"12b DD 9,600.00\",\n      \"confidence\": 0.96\n    }\n  ],\n  \"box14b\": {\n    \"value\": null,\n    \"quote\": null,\n    \"confidence\": 0.0\n  }\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "Tax year 2026",
+   "confidence": 0.95
+  },
+  "employer": {
+   "value": "Silverline Realty",
+   "quote": "Employer name: Silverline Realty",
+   "confidence": 0.98
+  },
+  "prepared_by": {
+   "value": "Summit Payroll Services",
+   "quote": "Summit Payroll Services - Employee copy",
+   "confidence": 0.92
+  },
+  "boxes": {
+   "1": {
+    "value": 115322.55,
+    "quote": "1 Wages, tips, other comp. 115,322.55",
+    "confidence": 0.98
+   },
+   "2": {
+    "value": 12685.48,
+    "quote": "2 Federal income tax withheld 12,685.48",
+    "confidence": 0.98
+   },
+   "3": {
+    "value": 120127.66,
+    "quote": "3 Social security wages 120,127.66",
+    "confidence": 0.98
+   },
+   "4": {
+    "value": 7447.91,
+    "quote": "4 Social security tax withheld 7,447.91",
+    "confidence": 0.98
+   },
+   "5": {
+    "value": 120127.66,
+    "quote": "5 Medicare wages and tips 120,127.66",
+    "confidence": 0.98
+   },
+   "6": {
+    "value": 1741.85,
+    "quote": "6 Medicare tax withheld 1,741.85",
+    "confidence": 0.98
+   },
+   "7": {
+    "value": null,
+    "quote": "7 Social security tips",
+    "confidence": 0.95
+   }
+  },
+  "box12": [
+   {
+    "code": "D",
+    "amount": 4805.11,
+    "quote": "12a D 4,805.11",
+    "confidence": 0.96
+   },
+   {
+    "code": "DD",
+    "amount": 9600.0,
+    "quote": "12b DD 9,600.00",
+    "confidence": 0.96
+   }
+  ],
+  "box14b": {
+   "value": null,
+   "quote": null,
+   "confidence": 0.0
+  }
+ },
+ "recorded_at": "2026-12-21T07:42:52+00:00"
+}

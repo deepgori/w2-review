@@ -1,0 +1,28 @@
+# Report card on the 20 test W-2s
+
+Synthetic W-2s in five payroll layouts, read by real open-source models running locally through Ollama. Their answers are saved in runs/. Mistakes are counted against testset/answers.json.
+
+| Model | How figures are chosen for a person | Figures | Misread | Misreads caught | Sent to a person | Correct but sent anyway |
+|---|---|---|---|---|---|---|
+| qwen3.5_4b | All checks | 224 | 19 | 19 of 19 | 81 (36%) | 62 |
+| qwen3.5_4b | Without track record | 224 | 19 | 19 of 19 | 41 (18%) | 22 |
+| qwen3.5_4b | Confidence only | 224 | 19 | 0 of 19 | 0 (0%) | 0 |
+| qwen3_8b | All checks | 225 | 33 | 33 of 33 | 96 (43%) | 63 |
+| qwen3_8b | Without track record | 225 | 33 | 33 of 33 | 61 (27%) | 28 |
+| qwen3_8b | Confidence only | 225 | 33 | 0 of 33 | 0 (0%) | 0 |
+
+## qwen3.5_4b
+- Average time per W-2: 58 seconds
+- W-2s with no usable answer (all sent to a person): 0
+- Misreads caught, by check: quote 18, rules 7, track 13
+- Misreads the checks missed: none
+- Box 12 lines the model left out that the page check found: 9
+- Box 12 lines the model left out that nothing found: none
+
+## qwen3_8b
+- Average time per W-2: 52 seconds
+- W-2s with no usable answer (all sent to a person): 0
+- Misreads caught, by check: quote 21, rules 18, track 13
+- Misreads the checks missed: none
+- Box 12 lines the model left out that the page check found: 11
+- Box 12 lines the model left out that nothing found: none

@@ -1,0 +1,81 @@
+{
+ "model": "qwen3.5:4b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 55.8,
+ "raw": "{\n  \"tax_year\": {\n    \"value\": 2026,\n    \"quote\": \"Form W-2 Wage and Tax Statement 2026\",\n    \"confidence\": 0.95\n  },\n  \"employer\": {\n    \"value\": \"Silverline Realty\",\n    \"quote\": \"Employer's name, address, and ZIP code: Silverline Realty\",\n    \"confidence\": 0.98\n  },\n  \"prepared_by\": {\n    \"value\": \"Northwind Payroll\",\n    \"quote\": \"Prepared by Northwind Payroll\",\n    \"confidence\": 0.95\n  },\n  \"boxes\": {\n    \"1\": {\n      \"value\": 69212.46,\n      \"quote\": \"1 Wages, tips, other compensation  69,212.46\",\n      \"confidence\": 0.98\n    },\n    \"2\": {\n      \"value\": 7613.37,\n      \"quote\": \"2 Federal income tax withheld  7,613.37\",\n      \"confidence\": 0.98\n    },\n    \"3\": {\n      \"value\": 77302.73,\n      \"quote\": \"3 Social security wages  77,302.73\",\n      \"confidence\": 0.98\n    },\n    \"4\": {\n      \"value\": 4792.77,\n      \"quote\": \"4 Social security tax withheld  4,792.77\",\n      \"confidence\": 0.98\n    },\n    \"5\": {\n      \"value\": 77302.73,\n      \"quote\": \"5 Medicare wages and tips  77,302.73\",\n      \"confidence\": 0.98\n    },\n    \"6\": {\n      \"value\": 1120.89,\n      \"quote\": \"6 Medicare tax withheld  1,120.89\",\n      \"confidence\": 0.98\n    },\n    \"7\": {\n      \"value\": null,\n      \"quote\": \"7 Social security tips\",\n      \"confidence\": 0.95\n    }\n  },\n  \"box12\": [\n    {\n      \"code\": \"D\",\n      \"amount\": 8090.27,\n      \"quote\": \"12a D  8,090.27\",\n      \"confidence\": 0.95\n    },\n    {\n      \"code\": \"DD\",\n      \"amount\": 5400.0,\n      \"quote\": \"12b DD  5,400.00\",\n      \"confidence\": 0.95\n    }\n  ],\n  \"box14b\": {\n    \"value\": null,\n    \"quote\": null,\n    \"confidence\": 0.0\n  }\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "Form W-2 Wage and Tax Statement 2026",
+   "confidence": 0.95
+  },
+  "employer": {
+   "value": "Silverline Realty",
+   "quote": "Employer's name, address, and ZIP code: Silverline Realty",
+   "confidence": 0.98
+  },
+  "prepared_by": {
+   "value": "Northwind Payroll",
+   "quote": "Prepared by Northwind Payroll",
+   "confidence": 0.95
+  },
+  "boxes": {
+   "1": {
+    "value": 69212.46,
+    "quote": "1 Wages, tips, other compensation  69,212.46",
+    "confidence": 0.98
+   },
+   "2": {
+    "value": 7613.37,
+    "quote": "2 Federal income tax withheld  7,613.37",
+    "confidence": 0.98
+   },
+   "3": {
+    "value": 77302.73,
+    "quote": "3 Social security wages  77,302.73",
+    "confidence": 0.98
+   },
+   "4": {
+    "value": 4792.77,
+    "quote": "4 Social security tax withheld  4,792.77",
+    "confidence": 0.98
+   },
+   "5": {
+    "value": 77302.73,
+    "quote": "5 Medicare wages and tips  77,302.73",
+    "confidence": 0.98
+   },
+   "6": {
+    "value": 1120.89,
+    "quote": "6 Medicare tax withheld  1,120.89",
+    "confidence": 0.98
+   },
+   "7": {
+    "value": null,
+    "quote": "7 Social security tips",
+    "confidence": 0.95
+   }
+  },
+  "box12": [
+   {
+    "code": "D",
+    "amount": 8090.27,
+    "quote": "12a D  8,090.27",
+    "confidence": 0.95
+   },
+   {
+    "code": "DD",
+    "amount": 5400.0,
+    "quote": "12b DD  5,400.00",
+    "confidence": 0.95
+   }
+  ],
+  "box14b": {
+   "value": null,
+   "quote": null,
+   "confidence": 0.0
+  }
+ },
+ "recorded_at": "2026-12-21T07:33:58+00:00"
+}

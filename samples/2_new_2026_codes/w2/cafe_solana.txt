@@ -1,0 +1,12 @@
+FORM W-2  2026  WAGE AND TAX STATEMENT
+EMPLOYER  Cafe Solana Inc., 12 Ocean Ave, Laguna Beach CA 92651
+EMPLOYEE  Jordan Lee
+1 Wages, tips, other comp. | 2 Federal income tax withheld | 3 Social security wages
+46,800.00 | 3,120.00 | 32,600.00
+4 Social security tax withheld | 5 Medicare wages and tips | 6 Medicare tax withheld
+2,901.60 | 46,800.00 | 678.60
+7 Social security tips | 12a | 12b
+14,200.00 | TP 14,200.00 | TT 1,150.00
+14b Tipped occupation code
+
+Printed by TipTrack Payroll

@@ -1,0 +1,81 @@
+{
+ "model": "qwen3.5:4b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 66.7,
+ "raw": "{\n  \"tax_year\": {\n    \"value\": 2026,\n    \"quote\": \"FORM W-2  2026\",\n    \"confidence\": 0.95\n  },\n  \"employer\": {\n    \"value\": \"Harbor Light Hotel\",\n    \"quote\": \"EMPLOYER  Harbor Light Hotel\",\n    \"confidence\": 0.98\n  },\n  \"prepared_by\": {\n    \"value\": \"TipTrack Payroll\",\n    \"quote\": \"Printed by TipTrack Payroll\",\n    \"confidence\": 0.95\n  },\n  \"boxes\": {\n    \"1\": {\n      \"value\": 79012.19,\n      \"quote\": \"1 Wages, tips, other comp. | 79,012.19\",\n      \"confidence\": 0.98\n    },\n    \"2\": {\n      \"value\": 8691.34,\n      \"quote\": \"2 Federal income tax withheld | 8,691.34\",\n      \"confidence\": 0.98\n    },\n    \"3\": {\n      \"value\": 64241.81,\n      \"quote\": \"3 Social security wages | 64,241.81\",\n      \"confidence\": 0.98\n    },\n    \"4\": {\n      \"value\": 4898.76,\n      \"quote\": \"4 Social security tax withheld | 4,898.76\",\n      \"confidence\": 0.98\n    },\n    \"5\": {\n      \"value\": 79012.19,\n      \"quote\": \"5 Medicare wages and tips | 79,012.19\",\n      \"confidence\": 0.98\n    },\n    \"6\": {\n      \"value\": 1145.68,\n      \"quote\": \"6 Medicare tax withheld | 1,145.68\",\n      \"confidence\": 0.98\n    },\n    \"7\": {\n      \"value\": 14770.38,\n      \"quote\": \"7 Social security tips | 14,770.38\",\n      \"confidence\": 0.98\n    }\n  },\n  \"box12\": [\n    {\n      \"code\": \"D\",\n      \"amount\": 14770.38,\n      \"quote\": \"12a | TP 14,770.38\",\n      \"confidence\": 0.95\n    },\n    {\n      \"code\": \"T\",\n      \"amount\": 1758.41,\n      \"quote\": \"12b | TT 1,758.41\",\n      \"confidence\": 0.95\n    }\n  ],\n  \"box14b\": {\n    \"value\": \"102\",\n    \"quote\": \"102\",\n    \"confidence\": 0.98\n  }\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "FORM W-2  2026",
+   "confidence": 0.95
+  },
+  "employer": {
+   "value": "Harbor Light Hotel",
+   "quote": "EMPLOYER  Harbor Light Hotel",
+   "confidence": 0.98
+  },
+  "prepared_by": {
+   "value": "TipTrack Payroll",
+   "quote": "Printed by TipTrack Payroll",
+   "confidence": 0.95
+  },
+  "boxes": {
+   "1": {
+    "value": 79012.19,
+    "quote": "1 Wages, tips, other comp. | 79,012.19",
+    "confidence": 0.98
+   },
+   "2": {
+    "value": 8691.34,
+    "quote": "2 Federal income tax withheld | 8,691.34",
+    "confidence": 0.98
+   },
+   "3": {
+    "value": 64241.81,
+    "quote": "3 Social security wages | 64,241.81",
+    "confidence": 0.98
+   },
+   "4": {
+    "value": 4898.76,
+    "quote": "4 Social security tax withheld | 4,898.76",
+    "confidence": 0.98
+   },
+   "5": {
+    "value": 79012.19,
+    "quote": "5 Medicare wages and tips | 79,012.19",
+    "confidence": 0.98
+   },
+   "6": {
+    "value": 1145.68,
+    "quote": "6 Medicare tax withheld | 1,145.68",
+    "confidence": 0.98
+   },
+   "7": {
+    "value": 14770.38,
+    "quote": "7 Social security tips | 14,770.38",
+    "confidence": 0.98
+   }
+  },
+  "box12": [
+   {
+    "code": "D",
+    "amount": 14770.38,
+    "quote": "12a | TP 14,770.38",
+    "confidence": 0.95
+   },
+   {
+    "code": "T",
+    "amount": 1758.41,
+    "quote": "12b | TT 1,758.41",
+    "confidence": 0.95
+   }
+  ],
+  "box14b": {
+   "value": "102",
+   "quote": "102",
+   "confidence": 0.98
+  }
+ },
+ "recorded_at": "2026-12-21T07:47:30+00:00"
+}

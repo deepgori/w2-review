@@ -1,0 +1,11 @@
+2026 W-2 Wage and Tax Statement
+Employer: Lakeview School District
+Employee: Oakley Singh
+Box 1 - Wages, tips, other compensation: 77,115.43
+Box 2 - Federal income tax withheld: 8,482.70
+Box 3 - Social security wages: 
+Box 4 - Social security tax withheld: 
+Box 5 - Medicare wages and tips: 85,879.42
+Box 6 - Medicare tax withheld: 1,245.25
+Box 14a - Other: CalSTRS 8,763.99
+Prepared by Harbor County Office of Education, payroll services

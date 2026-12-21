@@ -1,0 +1,64 @@
+{
+ "model": "qwen3.5:4b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 57.5,
+ "raw": "{\n  \"tax_year\": {\n    \"value\": 2026,\n    \"quote\": \"2026 W-2 Wage and Tax Statement\",\n    \"confidence\": 0.95\n  },\n  \"employer\": {\n    \"value\": \"Lakeview School District\",\n    \"quote\": \"Employer: Lakeview School District\",\n    \"confidence\": 0.98\n  },\n  \"prepared_by\": {\n    \"value\": \"Harbor County Office of Education, payroll services\",\n    \"quote\": \"Prepared by Harbor County Office of Education, payroll services\",\n    \"confidence\": 0.92\n  },\n  \"boxes\": {\n    \"1\": {\n      \"value\": 77115.43,\n      \"quote\": \"Box 1 - Wages, tips, other compensation: 77,115.43\",\n      \"confidence\": 0.96\n    },\n    \"2\": {\n      \"value\": 8482.7,\n      \"quote\": \"Box 2 - Federal income tax withheld: 8,482.70\",\n      \"confidence\": 0.96\n    },\n    \"3\": {\n      \"value\": null,\n      \"quote\": \"Box 3 - Social security wages:\",\n      \"confidence\": 0.95\n    },\n    \"4\": {\n      \"value\": null,\n      \"quote\": \"Box 4 - Social security tax withheld:\",\n      \"confidence\": 0.95\n    },\n    \"5\": {\n      \"value\": 85879.42,\n      \"quote\": \"Box 5 - Medicare wages and tips: 85,879.42\",\n      \"confidence\": 0.96\n    },\n    \"6\": {\n      \"value\": 1245.25,\n      \"quote\": \"Box 6 - Medicare tax withheld: 1,245.25\",\n      \"confidence\": 0.96\n    },\n    \"7\": {\n      \"value\": null,\n      \"quote\": null,\n      \"confidence\": 0.0\n    }\n  },\n  \"box12\": [],\n  \"box14b\": null\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "2026 W-2 Wage and Tax Statement",
+   "confidence": 0.95
+  },
+  "employer": {
+   "value": "Lakeview School District",
+   "quote": "Employer: Lakeview School District",
+   "confidence": 0.98
+  },
+  "prepared_by": {
+   "value": "Harbor County Office of Education, payroll services",
+   "quote": "Prepared by Harbor County Office of Education, payroll services",
+   "confidence": 0.92
+  },
+  "boxes": {
+   "1": {
+    "value": 77115.43,
+    "quote": "Box 1 - Wages, tips, other compensation: 77,115.43",
+    "confidence": 0.96
+   },
+   "2": {
+    "value": 8482.7,
+    "quote": "Box 2 - Federal income tax withheld: 8,482.70",
+    "confidence": 0.96
+   },
+   "3": {
+    "value": null,
+    "quote": "Box 3 - Social security wages:",
+    "confidence": 0.95
+   },
+   "4": {
+    "value": null,
+    "quote": "Box 4 - Social security tax withheld:",
+    "confidence": 0.95
+   },
+   "5": {
+    "value": 85879.42,
+    "quote": "Box 5 - Medicare wages and tips: 85,879.42",
+    "confidence": 0.96
+   },
+   "6": {
+    "value": 1245.25,
+    "quote": "Box 6 - Medicare tax withheld: 1,245.25",
+    "confidence": 0.96
+   },
+   "7": {
+    "value": null,
+    "quote": null,
+    "confidence": 0.0
+   }
+  },
+  "box12": [],
+  "box14b": null
+ },
+ "recorded_at": "2026-12-21T07:46:24+00:00"
+}

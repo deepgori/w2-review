@@ -1,0 +1,29 @@
+# ---- The checks ----
+tax_year = 2026
+tolerance = 1.00             # dollars of rounding allowed in the form's math
+ss_rate = 0.062              # Social Security tax: 6.2% of boxes 3 + 7
+ss_wage_base = 184500        # 2026 Social Security wage limit (SSA, Oct 2025)
+medicare_rate = 0.0145       # Medicare tax: 1.45% of box 5
+extra_medicare_rate = 0.009  # plus 0.9% withheld on wages over the line below
+extra_medicare_over = 200000
+min_confidence = 0.80        # the model's own confidence, a weak signal
+min_reviews = 5              # a payroll layout is new until this many of its W-2s were checked
+max_error_rate = 0.02        # keep checking a box that was wrong more often than this
+min_readable_words = 12
+
+# Box 12 codes from the IRS instructions. TA, TP and TT are new on 2026 W-2s.
+box12_codes = ["A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "P", "Q", "R", "S", "T",
+               "V", "W", "Y", "Z", "AA", "BB", "DD", "EE", "FF", "GG", "HH", "II", "TA", "TP", "TT"]
+new_box12_codes = ["TA", "TP", "TT"]
+spot_check_rate = 0.02       # also send this share of accepted figures to a person, so the track record stays honest
+
+# ---- The model slot: pick any model, the checks stay the same ----
+[model]
+provider = "ollama"          # "ollama" (free, local), "openai_compatible" or "anthropic"
+name = "qwen3.5:4b"
+base_url = "http://localhost:11434"
+api_key_env = ""             # name of the environment variable holding a paid provider's key
+# Paid examples (needs a key; not run for this prototype):
+#   provider = "openai_compatible", name = "<model>", base_url = "https://api.openai.com/v1", api_key_env = "OPENAI_API_KEY"
+#   provider = "openai_compatible", name = "<model>", base_url = "https://generativelanguage.googleapis.com/v1beta/openai/", api_key_env = "GEMINI_API_KEY"
+#   provider = "anthropic", name = "<model>", api_key_env = "ANTHROPIC_API_KEY"

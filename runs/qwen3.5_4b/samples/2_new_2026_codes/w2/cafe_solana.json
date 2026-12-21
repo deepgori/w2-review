@@ -1,0 +1,81 @@
+{
+ "model": "qwen3.5:4b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 63.4,
+ "raw": "{\n  \"tax_year\": {\n    \"value\": 2026,\n    \"quote\": \"FORM W-2  2026\",\n    \"confidence\": 0.95\n  },\n  \"employer\": {\n    \"value\": \"Cafe Solana Inc.\",\n    \"quote\": \"EMPLOYER  Cafe Solana Inc.\",\n    \"confidence\": 0.98\n  },\n  \"prepared_by\": {\n    \"value\": \"TipTrack Payroll\",\n    \"quote\": \"Printed by TipTrack Payroll\",\n    \"confidence\": 0.95\n  },\n  \"boxes\": {\n    \"1\": {\n      \"value\": 46800.0,\n      \"quote\": \"1 Wages, tips, other comp. | 46,800.00\",\n      \"confidence\": 0.99\n    },\n    \"2\": {\n      \"value\": 3120.0,\n      \"quote\": \"2 Federal income tax withheld | 3,120.00\",\n      \"confidence\": 0.99\n    },\n    \"3\": {\n      \"value\": 32600.0,\n      \"quote\": \"3 Social security wages | 32,600.00\",\n      \"confidence\": 0.99\n    },\n    \"4\": {\n      \"value\": 2901.6,\n      \"quote\": \"4 Social security tax withheld | 2,901.60\",\n      \"confidence\": 0.99\n    },\n    \"5\": {\n      \"value\": 46800.0,\n      \"quote\": \"5 Medicare wages and tips | 46,800.00\",\n      \"confidence\": 0.99\n    },\n    \"6\": {\n      \"value\": 678.6,\n      \"quote\": \"6 Medicare tax withheld | 678.60\",\n      \"confidence\": 0.99\n    },\n    \"7\": {\n      \"value\": 14200.0,\n      \"quote\": \"7 Social security tips | 14,200.00\",\n      \"confidence\": 0.99\n    }\n  },\n  \"box12\": [\n    {\n      \"code\": \"D\",\n      \"amount\": 14200.0,\n      \"quote\": \"12a | TP 14,200.00\",\n      \"confidence\": 0.95\n    },\n    {\n      \"code\": \"T\",\n      \"amount\": 1150.0,\n      \"quote\": \"12b | TT 1,150.00\",\n      \"confidence\": 0.95\n    }\n  ],\n  \"box14b\": {\n    \"value\": \"Tipped occupation code\",\n    \"quote\": \"14b Tipped occupation code\",\n    \"confidence\": 0.98\n  }\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "FORM W-2  2026",
+   "confidence": 0.95
+  },
+  "employer": {
+   "value": "Cafe Solana Inc.",
+   "quote": "EMPLOYER  Cafe Solana Inc.",
+   "confidence": 0.98
+  },
+  "prepared_by": {
+   "value": "TipTrack Payroll",
+   "quote": "Printed by TipTrack Payroll",
+   "confidence": 0.95
+  },
+  "boxes": {
+   "1": {
+    "value": 46800.0,
+    "quote": "1 Wages, tips, other comp. | 46,800.00",
+    "confidence": 0.99
+   },
+   "2": {
+    "value": 3120.0,
+    "quote": "2 Federal income tax withheld | 3,120.00",
+    "confidence": 0.99
+   },
+   "3": {
+    "value": 32600.0,
+    "quote": "3 Social security wages | 32,600.00",
+    "confidence": 0.99
+   },
+   "4": {
+    "value": 2901.6,
+    "quote": "4 Social security tax withheld | 2,901.60",
+    "confidence": 0.99
+   },
+   "5": {
+    "value": 46800.0,
+    "quote": "5 Medicare wages and tips | 46,800.00",
+    "confidence": 0.99
+   },
+   "6": {
+    "value": 678.6,
+    "quote": "6 Medicare tax withheld | 678.60",
+    "confidence": 0.99
+   },
+   "7": {
+    "value": 14200.0,
+    "quote": "7 Social security tips | 14,200.00",
+    "confidence": 0.99
+   }
+  },
+  "box12": [
+   {
+    "code": "D",
+    "amount": 14200.0,
+    "quote": "12a | TP 14,200.00",
+    "confidence": 0.95
+   },
+   {
+    "code": "T",
+    "amount": 1150.0,
+    "quote": "12b | TT 1,150.00",
+    "confidence": 0.95
+   }
+  ],
+  "box14b": {
+   "value": "Tipped occupation code",
+   "quote": "14b Tipped occupation code",
+   "confidence": 0.98
+  }
+ },
+ "recorded_at": "2026-12-21T07:29:20+00:00"
+}

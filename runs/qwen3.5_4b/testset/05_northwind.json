@@ -1,0 +1,71 @@
+{
+ "model": "qwen3.5:4b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 57.8,
+ "raw": "{\n  \"tax_year\": {\n    \"value\": 2026,\n    \"quote\": \"Form W-2 Wage and Tax Statement 2026\",\n    \"confidence\": 0.95\n  },\n  \"employer\": {\n    \"value\": \"Ironleaf Software Inc.\",\n    \"quote\": \"Employer's name, address, and ZIP code: Ironleaf Software Inc.\",\n    \"confidence\": 0.98\n  },\n  \"prepared_by\": {\n    \"value\": \"Northwind Payroll\",\n    \"quote\": \"Prepared by Northwind Payroll\",\n    \"confidence\": 0.95\n  },\n  \"boxes\": {\n    \"1\": {\n      \"value\": 116523.86,\n      \"quote\": \"1 Wages, tips, other compensation  116,523.86\",\n      \"confidence\": 0.99\n    },\n    \"2\": {\n      \"value\": 12817.62,\n      \"quote\": \"2 Federal income tax withheld  12,817.62\",\n      \"confidence\": 0.99\n    },\n    \"3\": {\n      \"value\": 116523.86,\n      \"quote\": \"3 Social security wages  116,523.86\",\n      \"confidence\": 0.99\n    },\n    \"4\": {\n      \"value\": 7224.48,\n      \"quote\": \"4 Social security tax withheld  7,224.48\",\n      \"confidence\": 0.99\n    },\n    \"5\": {\n      \"value\": 116523.86,\n      \"quote\": \"5 Medicare wages and tips  116,523.86\",\n      \"confidence\": 0.99\n    },\n    \"6\": {\n      \"value\": 1689.6,\n      \"quote\": \"6 Medicare tax withheld  1,689.60\",\n      \"confidence\": 0.99\n    },\n    \"7\": {\n      \"value\": null,\n      \"quote\": \"7 Social security tips\",\n      \"confidence\": 0.95\n    }\n  },\n  \"box12\": [\n    {\n      \"code\": \"D\",\n      \"amount\": 5400.0,\n      \"quote\": \"12a DD  5,400.00\",\n      \"confidence\": 0.98\n    }\n  ],\n  \"box14b\": null\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "Form W-2 Wage and Tax Statement 2026",
+   "confidence": 0.95
+  },
+  "employer": {
+   "value": "Ironleaf Software Inc.",
+   "quote": "Employer's name, address, and ZIP code: Ironleaf Software Inc.",
+   "confidence": 0.98
+  },
+  "prepared_by": {
+   "value": "Northwind Payroll",
+   "quote": "Prepared by Northwind Payroll",
+   "confidence": 0.95
+  },
+  "boxes": {
+   "1": {
+    "value": 116523.86,
+    "quote": "1 Wages, tips, other compensation  116,523.86",
+    "confidence": 0.99
+   },
+   "2": {
+    "value": 12817.62,
+    "quote": "2 Federal income tax withheld  12,817.62",
+    "confidence": 0.99
+   },
+   "3": {
+    "value": 116523.86,
+    "quote": "3 Social security wages  116,523.86",
+    "confidence": 0.99
+   },
+   "4": {
+    "value": 7224.48,
+    "quote": "4 Social security tax withheld  7,224.48",
+    "confidence": 0.99
+   },
+   "5": {
+    "value": 116523.86,
+    "quote": "5 Medicare wages and tips  116,523.86",
+    "confidence": 0.99
+   },
+   "6": {
+    "value": 1689.6,
+    "quote": "6 Medicare tax withheld  1,689.60",
+    "confidence": 0.99
+   },
+   "7": {
+    "value": null,
+    "quote": "7 Social security tips",
+    "confidence": 0.95
+   }
+  },
+  "box12": [
+   {
+    "code": "D",
+    "amount": 5400.0,
+    "quote": "12a DD  5,400.00",
+    "confidence": 0.98
+   }
+  ],
+  "box14b": null
+ },
+ "recorded_at": "2026-12-21T07:36:50+00:00"
+}

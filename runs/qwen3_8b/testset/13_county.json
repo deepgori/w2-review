@@ -1,0 +1,68 @@
+{
+ "model": "qwen3:8b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 41.5,
+ "raw": "{\n  \"tax_year\": {\"value\": 2026, \"quote\": \"2026\", \"confidence\": 1.0},\n  \"employer\": {\"value\": \"Riverbend Unified School District\", \"quote\": \"Employer: Riverbend Unified School District\", \"confidence\": 1.0},\n  \"prepared_by\": {\"value\": \"Harbor County Office of Education, payroll services\", \"quote\": \"Prepared by Harbor County Office of Education, payroll services\", \"confidence\": 1.0},\n  \"box14b\": {\"value\": null, \"quote\": \"\", \"confidence\": 1.0},\n  \"boxes\": {\n    \"1\": {\"value\": 47165.79, \"quote\": \"Box 1 - Wages, tips, other compensation: 47,165.79\", \"confidence\": 1.0},\n    \"2\": {\"value\": 5188.24, \"quote\": \"Box 2 - Federal income tax withheld: 5,188.24\", \"confidence\": 1.0},\n    \"3\": {\"value\": null, \"quote\": \"Box 3 - Social security wages: \", \"confidence\": 1.0},\n    \"4\": {\"value\": null, \"quote\": \"Box 4 - Social security tax withheld: \", \"confidence\": 1.0},\n    \"5\": {\"value\": 52526.08, \"quote\": \"Box 5 - Medicare wages and tips: 52,526.08\", \"confidence\": 1.0},\n    \"6\": {\"value\": 761.63, \"quote\": \"Box 6 - Medicare tax withheld: 761.63\", \"confidence\": 1.0},\n    \"7\": {\"value\": null, \"quote\": \"\", \"confidence\": 1.0}\n  },\n  \"box12\": []\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "2026",
+   "confidence": 1.0
+  },
+  "employer": {
+   "value": "Riverbend Unified School District",
+   "quote": "Employer: Riverbend Unified School District",
+   "confidence": 1.0
+  },
+  "prepared_by": {
+   "value": "Harbor County Office of Education, payroll services",
+   "quote": "Prepared by Harbor County Office of Education, payroll services",
+   "confidence": 1.0
+  },
+  "box14b": {
+   "value": null,
+   "quote": "",
+   "confidence": 1.0
+  },
+  "boxes": {
+   "1": {
+    "value": 47165.79,
+    "quote": "Box 1 - Wages, tips, other compensation: 47,165.79",
+    "confidence": 1.0
+   },
+   "2": {
+    "value": 5188.24,
+    "quote": "Box 2 - Federal income tax withheld: 5,188.24",
+    "confidence": 1.0
+   },
+   "3": {
+    "value": null,
+    "quote": "Box 3 - Social security wages: ",
+    "confidence": 1.0
+   },
+   "4": {
+    "value": null,
+    "quote": "Box 4 - Social security tax withheld: ",
+    "confidence": 1.0
+   },
+   "5": {
+    "value": 52526.08,
+    "quote": "Box 5 - Medicare wages and tips: 52,526.08",
+    "confidence": 1.0
+   },
+   "6": {
+    "value": 761.63,
+    "quote": "Box 6 - Medicare tax withheld: 761.63",
+    "confidence": 1.0
+   },
+   "7": {
+    "value": null,
+    "quote": "",
+    "confidence": 1.0
+   }
+  },
+  "box12": []
+ },
+ "recorded_at": "2026-12-21T07:20:30+00:00"
+}

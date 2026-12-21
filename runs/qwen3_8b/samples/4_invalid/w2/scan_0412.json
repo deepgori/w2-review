@@ -1,0 +1,68 @@
+{
+ "model": "qwen3:8b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 25.7,
+ "raw": "{\"tax_year\": {\"value\": 2026, \"quote\": \"2026\", \"confidence\": 0.9}, \"employer\": {\"value\": \"8 4 , 2 1 0 .\", \"quote\": \"8 4 , 2 1 0 .\", \"confidence\": 0.9}, \"prepared_by\": {\"value\": null, \"quote\": \"null\", \"confidence\": 0.9}, \"box14b\": {\"value\": null, \"quote\": \"null\", \"confidence\": 0.9}, \"boxes\": {\"1\": {\"value\": null, \"quote\": \"null\", \"confidence\": 0.9}, \"2\": {\"value\": null, \"quote\": \"null\", \"confidence\": 0.9}, \"3\": {\"value\": null, \"quote\": \"null\", \"confidence\": 0.9}, \"4\": {\"value\": null, \"quote\": \"null\", \"confidence\": 0.9}, \"5\": {\"value\": null, \"quote\": \"null\", \"confidence\": 0.9}, \"6\": {\"value\": null, \"quote\": \"null\", \"confidence\": 0.9}, \"7\": {\"value\": null, \"quote\": \"null\", \"confidence\": 0.9}}, \"box12\": []}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "2026",
+   "confidence": 0.9
+  },
+  "employer": {
+   "value": "8 4 , 2 1 0 .",
+   "quote": "8 4 , 2 1 0 .",
+   "confidence": 0.9
+  },
+  "prepared_by": {
+   "value": null,
+   "quote": "null",
+   "confidence": 0.9
+  },
+  "box14b": {
+   "value": null,
+   "quote": "null",
+   "confidence": 0.9
+  },
+  "boxes": {
+   "1": {
+    "value": null,
+    "quote": "null",
+    "confidence": 0.9
+   },
+   "2": {
+    "value": null,
+    "quote": "null",
+    "confidence": 0.9
+   },
+   "3": {
+    "value": null,
+    "quote": "null",
+    "confidence": 0.9
+   },
+   "4": {
+    "value": null,
+    "quote": "null",
+    "confidence": 0.9
+   },
+   "5": {
+    "value": null,
+    "quote": "null",
+    "confidence": 0.9
+   },
+   "6": {
+    "value": null,
+    "quote": "null",
+    "confidence": 0.9
+   },
+   "7": {
+    "value": null,
+    "quote": "null",
+    "confidence": 0.9
+   }
+  },
+  "box12": []
+ },
+ "recorded_at": "2026-12-21T07:08:53+00:00"
+}

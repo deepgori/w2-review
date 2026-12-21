@@ -1,0 +1,71 @@
+{
+ "model": "qwen3.5:4b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 55.4,
+ "raw": "{\n  \"tax_year\": {\n    \"value\": 2026,\n    \"quote\": \"Tax year 2026\",\n    \"confidence\": 0.95\n  },\n  \"employer\": {\n    \"value\": \"Lumen Books LLC\",\n    \"quote\": \"Employer name: Lumen Books LLC\",\n    \"confidence\": 0.98\n  },\n  \"prepared_by\": {\n    \"value\": \"Summit Payroll Services\",\n    \"quote\": \"Summit Payroll Services - Employee copy\",\n    \"confidence\": 0.92\n  },\n  \"boxes\": {\n    \"1\": {\n      \"value\": 11200.0,\n      \"quote\": \"1 Wages, tips, other comp. 11,200.00\",\n      \"confidence\": 0.96\n    },\n    \"2\": {\n      \"value\": 980.0,\n      \"quote\": \"2 Federal income tax withheld 980.00\",\n      \"confidence\": 0.96\n    },\n    \"3\": {\n      \"value\": 11200.0,\n      \"quote\": \"3 Social security wages 11,200.00\",\n      \"confidence\": 0.96\n    },\n    \"4\": {\n      \"value\": 694.4,\n      \"quote\": \"4 Social security tax withheld 694.40\",\n      \"confidence\": 0.96\n    },\n    \"5\": {\n      \"value\": 11200.0,\n      \"quote\": \"5 Medicare wages and tips 11,200.00\",\n      \"confidence\": 0.96\n    },\n    \"6\": {\n      \"value\": 162.4,\n      \"quote\": \"6 Medicare tax withheld 162.40\",\n      \"confidence\": 0.96\n    },\n    \"7\": {\n      \"value\": null,\n      \"quote\": \"7 Social security tips\",\n      \"confidence\": 0.85\n    }\n  },\n  \"box12\": [\n    {\n      \"code\": \"W\",\n      \"amount\": 1200.0,\n      \"quote\": \"12a W 1,200.00\",\n      \"confidence\": 0.94\n    }\n  ],\n  \"box14b\": null\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "Tax year 2026",
+   "confidence": 0.95
+  },
+  "employer": {
+   "value": "Lumen Books LLC",
+   "quote": "Employer name: Lumen Books LLC",
+   "confidence": 0.98
+  },
+  "prepared_by": {
+   "value": "Summit Payroll Services",
+   "quote": "Summit Payroll Services - Employee copy",
+   "confidence": 0.92
+  },
+  "boxes": {
+   "1": {
+    "value": 11200.0,
+    "quote": "1 Wages, tips, other comp. 11,200.00",
+    "confidence": 0.96
+   },
+   "2": {
+    "value": 980.0,
+    "quote": "2 Federal income tax withheld 980.00",
+    "confidence": 0.96
+   },
+   "3": {
+    "value": 11200.0,
+    "quote": "3 Social security wages 11,200.00",
+    "confidence": 0.96
+   },
+   "4": {
+    "value": 694.4,
+    "quote": "4 Social security tax withheld 694.40",
+    "confidence": 0.96
+   },
+   "5": {
+    "value": 11200.0,
+    "quote": "5 Medicare wages and tips 11,200.00",
+    "confidence": 0.96
+   },
+   "6": {
+    "value": 162.4,
+    "quote": "6 Medicare tax withheld 162.40",
+    "confidence": 0.96
+   },
+   "7": {
+    "value": null,
+    "quote": "7 Social security tips",
+    "confidence": 0.85
+   }
+  },
+  "box12": [
+   {
+    "code": "W",
+    "amount": 1200.0,
+    "quote": "12a W 1,200.00",
+    "confidence": 0.94
+   }
+  ],
+  "box14b": null
+ },
+ "recorded_at": "2026-12-21T07:28:16+00:00"
+}

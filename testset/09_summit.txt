@@ -1,0 +1,9 @@
+W-2 Wage and Tax Statement | Tax year 2026
+Employer name: Redwood Grocers
+Employee name: Indie Park
+1 Wages, tips, other comp. 108,711.28      2 Federal income tax withheld 11,958.24
+3 Social security wages 121,356.98      4 Social security tax withheld 7,524.13
+5 Medicare wages and tips 121,356.98      6 Medicare tax withheld 1,759.68
+7 Social security tips       8 Allocated tips
+12a D 12,645.70    12b W 1,500.00    12c DD 7,200.00
+Summit Payroll Services - Employee copy

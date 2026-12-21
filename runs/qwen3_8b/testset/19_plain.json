@@ -1,0 +1,81 @@
+{
+ "model": "qwen3:8b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 53.0,
+ "raw": "{\n  \"tax_year\": {\"value\": 2026, \"quote\": \"2026\", \"confidence\": 1.0},\n  \"employer\": {\"value\": \"Redwood Grocers\", \"quote\": \"Redwood Grocers\", \"confidence\": 1.0},\n  \"prepared_by\": {\"value\": null, \"quote\": \"\", \"confidence\": 1.0},\n  \"box14b\": {\"value\": null, \"quote\": \"\", \"confidence\": 1.0},\n  \"boxes\": {\n    \"1\": {\"value\": 106165.61, \"quote\": \"1 Wages, tips, other compensation (box 1): 106165.61\", \"confidence\": 1.0},\n    \"2\": {\"value\": 11678.22, \"quote\": \"2 Federal income tax withheld (box 2): 11678.22\", \"confidence\": 1.0},\n    \"3\": {\"value\": 118161.79, \"quote\": \"3 Social security wages (box 3): 118161.79\", \"confidence\": 1.0},\n    \"4\": {\"value\": 7326.03, \"quote\": \"4 Social security tax withheld (box 4): 7326.03\", \"confidence\": 1.0},\n    \"5\": {\"value\": 118161.79, \"quote\": \"5 Medicare wages and tips (box 5): 118161.79\", \"confidence\": 1.0},\n    \"6\": {\"value\": 1713.35, \"quote\": \"6 Medicare tax withheld (box 6): 1713.35\", \"confidence\": 1.0},\n    \"7\": {\"value\": null, \"quote\": \"\", \"confidence\": 1.0}\n  },\n  \"box12\": [\n    {\"code\": \"D\", \"amount\": 11996.18, \"quote\": \"D 11996.18\", \"confidence\": 1.0},\n    {\"code\": \"DD\", \"amount\": 7200.00, \"quote\": \"DD 7200.00\", \"confidence\": 1.0}\n  ]\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "2026",
+   "confidence": 1.0
+  },
+  "employer": {
+   "value": "Redwood Grocers",
+   "quote": "Redwood Grocers",
+   "confidence": 1.0
+  },
+  "prepared_by": {
+   "value": null,
+   "quote": "",
+   "confidence": 1.0
+  },
+  "box14b": {
+   "value": null,
+   "quote": "",
+   "confidence": 1.0
+  },
+  "boxes": {
+   "1": {
+    "value": 106165.61,
+    "quote": "1 Wages, tips, other compensation (box 1): 106165.61",
+    "confidence": 1.0
+   },
+   "2": {
+    "value": 11678.22,
+    "quote": "2 Federal income tax withheld (box 2): 11678.22",
+    "confidence": 1.0
+   },
+   "3": {
+    "value": 118161.79,
+    "quote": "3 Social security wages (box 3): 118161.79",
+    "confidence": 1.0
+   },
+   "4": {
+    "value": 7326.03,
+    "quote": "4 Social security tax withheld (box 4): 7326.03",
+    "confidence": 1.0
+   },
+   "5": {
+    "value": 118161.79,
+    "quote": "5 Medicare wages and tips (box 5): 118161.79",
+    "confidence": 1.0
+   },
+   "6": {
+    "value": 1713.35,
+    "quote": "6 Medicare tax withheld (box 6): 1713.35",
+    "confidence": 1.0
+   },
+   "7": {
+    "value": null,
+    "quote": "",
+    "confidence": 1.0
+   }
+  },
+  "box12": [
+   {
+    "code": "D",
+    "amount": 11996.18,
+    "quote": "D 11996.18",
+    "confidence": 1.0
+   },
+   {
+    "code": "DD",
+    "amount": 7200.0,
+    "quote": "DD 7200.00",
+    "confidence": 1.0
+   }
+  ]
+ },
+ "recorded_at": "2026-12-21T07:25:17+00:00"
+}

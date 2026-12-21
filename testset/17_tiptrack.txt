@@ -1,0 +1,12 @@
+FORM W-2  2026  WAGE AND TAX STATEMENT
+EMPLOYER  Harbor Light Hotel
+EMPLOYEE  Quinn Herrera
+1 Wages, tips, other comp. | 2 Federal income tax withheld | 3 Social security wages
+86,847.08 | 9,553.18 | 73,918.01
+4 Social security tax withheld | 5 Medicare wages and tips | 6 Medicare tax withheld
+5,384.52 | 86,847.08 | 1,259.28
+7 Social security tips | 12a | 12b
+12,929.07 | TP 12,929.07 | TT 1,018.19
+14b Tipped occupation code
+000
+Printed by TipTrack Payroll

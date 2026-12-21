@@ -1,0 +1,13 @@
+Form W-2 Wage and Tax Statement 2026
+Copy B - To Be Filed With Employee's FEDERAL Tax Return
+Employer's name, address, and ZIP code: Ironleaf Software Inc.
+Employee's name: Emery Shah
+1 Wages, tips, other compensation  116,523.86
+2 Federal income tax withheld  12,817.62
+3 Social security wages  116,523.86
+4 Social security tax withheld  7,224.48
+5 Medicare wages and tips  116,523.86
+6 Medicare tax withheld  1,689.60
+7 Social security tips  
+12a DD  5,400.00
+Prepared by Northwind Payroll

@@ -1,0 +1,9 @@
+W-2 Wage and Tax Statement | Tax year 2026
+Employer name: Ironleaf Software Inc.
+Employee name: Harper Diaz
+1 Wages, tips, other comp. 81,729.40      2 Federal income tax withheld 8,990.23
+3 Social security wages 81,729.40      4 Social security tax withheld 5,067.22
+5 Medicare wages and tips 81,729.40      6 Medicare tax withheld 1,185.08
+7 Social security tips       8 Allocated tips
+12a W 1,500.00    12b DD 9,600.00
+Summit Payroll Services - Employee copy

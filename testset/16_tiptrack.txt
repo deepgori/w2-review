@@ -1,0 +1,12 @@
+FORM W-2  2026  WAGE AND TAX STATEMENT
+EMPLOYER  Harbor Light Hotel
+EMPLOYEE  Parker Wu
+1 Wages, tips, other comp. | 2 Federal income tax withheld | 3 Social security wages
+79,012.19 | 8,691.34 | 64,241.81
+4 Social security tax withheld | 5 Medicare wages and tips | 6 Medicare tax withheld
+4,898.76 | 79,012.19 | 1,145.68
+7 Social security tips | 12a | 12b
+14,770.38 | TP 14,770.38 | TT 1,758.41
+14b Tipped occupation code
+102
+Printed by TipTrack Payroll

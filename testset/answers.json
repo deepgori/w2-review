@@ -1,0 +1,499 @@
+{
+ "01_northwind.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 69087.42,
+   "2": 7599.62,
+   "3": 69087.42,
+   "4": 4283.42,
+   "5": 69087.42,
+   "6": 1001.77,
+   "7": null
+  },
+  "box12": [
+   [
+    "W",
+    1500
+   ],
+   [
+    "DD",
+    9600
+   ]
+  ],
+  "box14b": null,
+  "employer": "Orbital Labs Inc.",
+  "prepared_by": "Northwind Payroll",
+  "layout": "northwind"
+ },
+ "02_northwind.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 69212.46,
+   "2": 7613.37,
+   "3": 77302.73,
+   "4": 4792.77,
+   "5": 77302.73,
+   "6": 1120.89,
+   "7": null
+  },
+  "box12": [
+   [
+    "D",
+    8090.27
+   ],
+   [
+    "DD",
+    5400
+   ]
+  ],
+  "box14b": null,
+  "employer": "Silverline Realty",
+  "prepared_by": "Northwind Payroll",
+  "layout": "northwind"
+ },
+ "03_northwind.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 218183.14,
+   "2": 24000.15,
+   "3": 184500,
+   "4": 11439.0,
+   "5": 218183.14,
+   "6": 3327.3,
+   "7": null
+  },
+  "box12": [
+   [
+    "DD",
+    9600
+   ]
+  ],
+  "box14b": null,
+  "employer": "Pacific Crest Dental",
+  "prepared_by": "Northwind Payroll",
+  "layout": "northwind"
+ },
+ "04_northwind.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 101205.76,
+   "2": 11132.63,
+   "3": 105497.67,
+   "4": 6540.86,
+   "5": 105497.67,
+   "6": 1529.72,
+   "7": null
+  },
+  "box12": [
+   [
+    "D",
+    4291.91
+   ],
+   [
+    "DD",
+    7200
+   ]
+  ],
+  "box14b": null,
+  "employer": "Redwood Grocers",
+  "prepared_by": "Northwind Payroll",
+  "layout": "northwind"
+ },
+ "05_northwind.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 116523.86,
+   "2": 12817.62,
+   "3": 116523.86,
+   "4": 7224.48,
+   "5": 116523.86,
+   "6": 1689.6,
+   "7": null
+  },
+  "box12": [
+   [
+    "DD",
+    5400
+   ]
+  ],
+  "box14b": null,
+  "employer": "Ironleaf Software Inc.",
+  "prepared_by": "Northwind Payroll",
+  "layout": "northwind"
+ },
+ "06_northwind.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 85509.64,
+   "2": 9406.06,
+   "3": 91082.6,
+   "4": 5647.12,
+   "5": 91082.6,
+   "6": 1320.7,
+   "7": null
+  },
+  "box12": [
+   [
+    "D",
+    5572.96
+   ],
+   [
+    "DD",
+    9600
+   ]
+  ],
+  "box14b": null,
+  "employer": "Silverline Realty",
+  "prepared_by": "Northwind Payroll",
+  "layout": "northwind"
+ },
+ "07_summit.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 102909.91,
+   "2": 11320.09,
+   "3": 109574.37,
+   "4": 6793.61,
+   "5": 109574.37,
+   "6": 1588.83,
+   "7": null
+  },
+  "box12": [
+   [
+    "D",
+    6664.46
+   ],
+   [
+    "W",
+    1500
+   ],
+   [
+    "DD",
+    7200
+   ]
+  ],
+  "box14b": null,
+  "employer": "Harbor Light Hotel",
+  "prepared_by": "Summit Payroll Services",
+  "layout": "summit"
+ },
+ "08_summit.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 81729.4,
+   "2": 8990.23,
+   "3": 81729.4,
+   "4": 5067.22,
+   "5": 81729.4,
+   "6": 1185.08,
+   "7": null
+  },
+  "box12": [
+   [
+    "W",
+    1500
+   ],
+   [
+    "DD",
+    9600
+   ]
+  ],
+  "box14b": null,
+  "employer": "Ironleaf Software Inc.",
+  "prepared_by": "Summit Payroll Services",
+  "layout": "summit"
+ },
+ "09_summit.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 108711.28,
+   "2": 11958.24,
+   "3": 121356.98,
+   "4": 7524.13,
+   "5": 121356.98,
+   "6": 1759.68,
+   "7": null
+  },
+  "box12": [
+   [
+    "D",
+    12645.7
+   ],
+   [
+    "W",
+    1500
+   ],
+   [
+    "DD",
+    7200
+   ]
+  ],
+  "box14b": null,
+  "employer": "Redwood Grocers",
+  "prepared_by": "Summit Payroll Services",
+  "layout": "summit"
+ },
+ "10_summit.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 200375.05,
+   "2": 22041.26,
+   "3": 184500,
+   "4": 11439.0,
+   "5": 223038.95,
+   "6": 3441.42,
+   "7": null
+  },
+  "box12": [
+   [
+    "D",
+    22663.9
+   ],
+   [
+    "DD",
+    9600
+   ]
+  ],
+  "box14b": null,
+  "employer": "Coastline Clinics",
+  "prepared_by": "Summit Payroll Services",
+  "layout": "summit"
+ },
+ "11_summit.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 115322.55,
+   "2": 12685.48,
+   "3": 120127.66,
+   "4": 7447.91,
+   "5": 120127.66,
+   "6": 1741.85,
+   "7": null
+  },
+  "box12": [
+   [
+    "D",
+    4805.11
+   ],
+   [
+    "DD",
+    9600
+   ]
+  ],
+  "box14b": null,
+  "employer": "Silverline Realty",
+  "prepared_by": "Summit Payroll Services",
+  "layout": "summit"
+ },
+ "12_summit.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 123356.12,
+   "2": 13569.17,
+   "3": 123356.12,
+   "4": 7648.08,
+   "5": 123356.12,
+   "6": 1788.66,
+   "7": null
+  },
+  "box12": [
+   [
+    "W",
+    1500
+   ],
+   [
+    "DD",
+    7200
+   ]
+  ],
+  "box14b": null,
+  "employer": "Silverline Realty",
+  "prepared_by": "Summit Payroll Services",
+  "layout": "summit"
+ },
+ "13_county.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 47165.79,
+   "2": 5188.24,
+   "3": null,
+   "4": null,
+   "5": 52526.08,
+   "6": 761.63,
+   "7": null
+  },
+  "box12": [],
+  "box14b": null,
+  "employer": "Riverbend Unified School District",
+  "prepared_by": "Harbor County Office of Education",
+  "layout": "county"
+ },
+ "14_county.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 91519.41,
+   "2": 10067.14,
+   "3": null,
+   "4": null,
+   "5": 101920.39,
+   "6": 1477.85,
+   "7": null
+  },
+  "box12": [],
+  "box14b": null,
+  "employer": "Lakeview School District",
+  "prepared_by": "Harbor County Office of Education",
+  "layout": "county"
+ },
+ "15_county.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 77115.43,
+   "2": 8482.7,
+   "3": null,
+   "4": null,
+   "5": 85879.42,
+   "6": 1245.25,
+   "7": null
+  },
+  "box12": [],
+  "box14b": null,
+  "employer": "Lakeview School District",
+  "prepared_by": "Harbor County Office of Education",
+  "layout": "county"
+ },
+ "16_tiptrack.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 79012.19,
+   "2": 8691.34,
+   "3": 64241.81,
+   "4": 4898.76,
+   "5": 79012.19,
+   "6": 1145.68,
+   "7": 14770.38
+  },
+  "box12": [
+   [
+    "TP",
+    14770.38
+   ],
+   [
+    "TT",
+    1758.41
+   ]
+  ],
+  "box14b": "102",
+  "employer": "Harbor Light Hotel",
+  "prepared_by": "TipTrack Payroll",
+  "layout": "tiptrack"
+ },
+ "17_tiptrack.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 86847.08,
+   "2": 9553.18,
+   "3": 73918.01,
+   "4": 5384.52,
+   "5": 86847.08,
+   "6": 1259.28,
+   "7": 12929.07
+  },
+  "box12": [
+   [
+    "TP",
+    12929.07
+   ],
+   [
+    "TT",
+    1018.19
+   ]
+  ],
+  "box14b": "000",
+  "employer": "Harbor Light Hotel",
+  "prepared_by": "TipTrack Payroll",
+  "layout": "tiptrack"
+ },
+ "18_tiptrack.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 38946.24,
+   "2": 4284.09,
+   "3": 22455.96,
+   "4": 2414.67,
+   "5": 38946.24,
+   "6": 564.72,
+   "7": 16490.28
+  },
+  "box12": [
+   [
+    "TP",
+    16490.28
+   ],
+   [
+    "TT",
+    1654.27
+   ]
+  ],
+  "box14b": "102",
+  "employer": "Cafe Solana Inc.",
+  "prepared_by": "TipTrack Payroll",
+  "layout": "tiptrack"
+ },
+ "19_plain.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 106165.61,
+   "2": 11678.22,
+   "3": 118161.79,
+   "4": 7326.03,
+   "5": 118161.79,
+   "6": 1713.35,
+   "7": null
+  },
+  "box12": [
+   [
+    "D",
+    11996.18
+   ],
+   [
+    "DD",
+    7200
+   ]
+  ],
+  "box14b": null,
+  "employer": "Redwood Grocers",
+  "prepared_by": null,
+  "layout": "plain"
+ },
+ "20_plain.txt": {
+  "tax_year": 2026,
+  "boxes": {
+   "1": 75475.24,
+   "2": 8302.28,
+   "3": 84228.05,
+   "4": 5222.14,
+   "5": 84228.05,
+   "6": 1221.31,
+   "7": null
+  },
+  "box12": [
+   [
+    "D",
+    8752.81
+   ],
+   [
+    "W",
+    1500
+   ],
+   [
+    "DD",
+    9600
+   ]
+  ],
+  "box14b": null,
+  "employer": "Harbor Light Hotel",
+  "prepared_by": null,
+  "layout": "plain"
+ }
+}

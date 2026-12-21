@@ -1,0 +1,75 @@
+{
+ "model": "qwen3:8b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 56.8,
+ "raw": "{\n  \"tax_year\": {\"value\": 2026, \"quote\": \"Tax year 2026\", \"confidence\": 0.95},\n  \"employer\": {\"value\": \"Lumen Books LLC, 88 Main St, Irvine CA 92614\", \"quote\": \"Employer name: Lumen Books LLC, 88 Main St, Irvine CA 92614\", \"confidence\": 0.95},\n  \"prepared_by\": {\"value\": \"Summit Payroll Services\", \"quote\": \"Summit Payroll Services - Employee copy\", \"confidence\": 0.95},\n  \"box14b\": {\"value\": \"Employee copy\", \"quote\": \"Summit Payroll Services - Employee copy\", \"confidence\": 0.95},\n  \"boxes\": {\n    \"1\": {\"value\": 11200.0, \"quote\": \"1 Wages, tips, other comp. 11,200.00\", \"confidence\": 0.95},\n    \"2\": {\"value\": 980.0, \"quote\": \"2 Federal income tax withheld 980.00\", \"confidence\": 0.95},\n    \"3\": {\"value\": 11200.0, \"quote\": \"3 Social security wages 11,200.00\", \"confidence\": 0.95},\n    \"4\": {\"value\": 694.4, \"quote\": \"4 Social security tax withheld 694.40\", \"confidence\": 0.95},\n    \"5\": {\"value\": 11200.0, \"quote\": \"5 Medicare wages and tips 11,200.00\", \"confidence\": 0.95},\n    \"6\": {\"value\": 162.4, \"quote\": \"6 Medicare tax withheld 162.40\", \"confidence\": 0.95},\n    \"7\": {\"value\": null, \"quote\": \"7 Social security tips\", \"confidence\": 0.95}\n  },\n  \"box12\": [\n    {\n      \"code\": \"W\",\n      \"amount\": 1200.0,\n      \"quote\": \"12a W 1,200.00\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "Tax year 2026",
+   "confidence": 0.95
+  },
+  "employer": {
+   "value": "Lumen Books LLC, 88 Main St, Irvine CA 92614",
+   "quote": "Employer name: Lumen Books LLC, 88 Main St, Irvine CA 92614",
+   "confidence": 0.95
+  },
+  "prepared_by": {
+   "value": "Summit Payroll Services",
+   "quote": "Summit Payroll Services - Employee copy",
+   "confidence": 0.95
+  },
+  "box14b": {
+   "value": "Employee copy",
+   "quote": "Summit Payroll Services - Employee copy",
+   "confidence": 0.95
+  },
+  "boxes": {
+   "1": {
+    "value": 11200.0,
+    "quote": "1 Wages, tips, other comp. 11,200.00",
+    "confidence": 0.95
+   },
+   "2": {
+    "value": 980.0,
+    "quote": "2 Federal income tax withheld 980.00",
+    "confidence": 0.95
+   },
+   "3": {
+    "value": 11200.0,
+    "quote": "3 Social security wages 11,200.00",
+    "confidence": 0.95
+   },
+   "4": {
+    "value": 694.4,
+    "quote": "4 Social security tax withheld 694.40",
+    "confidence": 0.95
+   },
+   "5": {
+    "value": 11200.0,
+    "quote": "5 Medicare wages and tips 11,200.00",
+    "confidence": 0.95
+   },
+   "6": {
+    "value": 162.4,
+    "quote": "6 Medicare tax withheld 162.40",
+    "confidence": 0.95
+   },
+   "7": {
+    "value": null,
+    "quote": "7 Social security tips",
+    "confidence": 0.95
+   }
+  },
+  "box12": [
+   {
+    "code": "W",
+    "amount": 1200.0,
+    "quote": "12a W 1,200.00",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "recorded_at": "2026-12-21T07:05:05+00:00"
+}

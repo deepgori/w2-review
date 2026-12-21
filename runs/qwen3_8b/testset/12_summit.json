@@ -1,0 +1,81 @@
+{
+ "model": "qwen3:8b",
+ "provider": "ollama",
+ "prompt_version": "w2-v3",
+ "seconds": 54.8,
+ "raw": "{\n  \"tax_year\": {\"value\": 2026, \"quote\": \"Tax year 2026\", \"confidence\": 0.95},\n  \"employer\": {\"value\": \"Silverline Realty\", \"quote\": \"Employer name: Silverline Realty\", \"confidence\": 0.95},\n  \"prepared_by\": {\"value\": \"Summit Payroll Services\", \"quote\": \"Summit Payroll Services - Employee copy\", \"confidence\": 0.95},\n  \"box14b\": {\"value\": \"Employee copy\", \"quote\": \"Summit Payroll Services - Employee copy\", \"confidence\": 0.95},\n  \"boxes\": {\n    \"1\": {\"value\": 123356.12, \"quote\": \"1 Wages, tips, other comp. 123,356.12\", \"confidence\": 0.95},\n    \"2\": {\"value\": 13569.17, \"quote\": \"2 Federal income tax withheld 13,569.17\", \"confidence\": 0.95},\n    \"3\": {\"value\": 123356.12, \"quote\": \"3 Social security wages 123,350.12\", \"confidence\": 0.95},\n    \"4\": {\"value\": 7648.08, \"quote\": \"4 Social security tax withheld 7,648.08\", \"confidence\": 0.95},\n    \"5\": {\"value\": 123356.12, \"quote\": \"5 Medicare wages and tips 123,356.12\", \"confidence\": 0.95},\n    \"6\": {\"value\": 1788.66, \"quote\": \"6 Medicare tax withheld 1,788.66\", \"confidence\": 0.95},\n    \"7\": {\"value\": null, \"quote\": \"7 Social security tips\", \"confidence\": 0.95}\n  },\n  \"box12\": [\n    {\"code\": \"W\", \"amount\": 1500.0, \"quote\": \"12a W 1,500.00\", \"confidence\": 0.95},\n    {\"code\": \"D\", \"amount\": 7200.0, \"quote\": \"12b DD 7,200.00\", \"confidence\": 0.95}\n  ]\n}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "Tax year 2026",
+   "confidence": 0.95
+  },
+  "employer": {
+   "value": "Silverline Realty",
+   "quote": "Employer name: Silverline Realty",
+   "confidence": 0.95
+  },
+  "prepared_by": {
+   "value": "Summit Payroll Services",
+   "quote": "Summit Payroll Services - Employee copy",
+   "confidence": 0.95
+  },
+  "box14b": {
+   "value": "Employee copy",
+   "quote": "Summit Payroll Services - Employee copy",
+   "confidence": 0.95
+  },
+  "boxes": {
+   "1": {
+    "value": 123356.12,
+    "quote": "1 Wages, tips, other comp. 123,356.12",
+    "confidence": 0.95
+   },
+   "2": {
+    "value": 13569.17,
+    "quote": "2 Federal income tax withheld 13,569.17",
+    "confidence": 0.95
+   },
+   "3": {
+    "value": 123356.12,
+    "quote": "3 Social security wages 123,350.12",
+    "confidence": 0.95
+   },
+   "4": {
+    "value": 7648.08,
+    "quote": "4 Social security tax withheld 7,648.08",
+    "confidence": 0.95
+   },
+   "5": {
+    "value": 123356.12,
+    "quote": "5 Medicare wages and tips 123,356.12",
+    "confidence": 0.95
+   },
+   "6": {
+    "value": 1788.66,
+    "quote": "6 Medicare tax withheld 1,788.66",
+    "confidence": 0.95
+   },
+   "7": {
+    "value": null,
+    "quote": "7 Social security tips",
+    "confidence": 0.95
+   }
+  },
+  "box12": [
+   {
+    "code": "W",
+    "amount": 1500.0,
+    "quote": "12a W 1,500.00",
+    "confidence": 0.95
+   },
+   {
+    "code": "D",
+    "amount": 7200.0,
+    "quote": "12b DD 7,200.00",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "recorded_at": "2026-12-21T07:19:49+00:00"
+}
