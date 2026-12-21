@@ -12,6 +12,10 @@ The brief says no paid service is required, so the prototype uses a free open-so
 
 All W-2s, people and companies are made up. Not tax advice.
 
+![The new 2026 codes sample: every mistake by the model goes to a person, with the reason](docs/tip_w2.png)
+
+*Qwen3.5 4B read $14,200 of tips as code D (401(k) savings) and $1,150 of overtime as code T (adoption benefits), each at 0.95 confidence, though its own quotes show TP and TT. Every mistake goes to a person, with the reason.*
+
 ## Try it in 15 minutes
 
 1. Open the live app: [LIVE APP LINK]. Nothing to install. It replays the models' recorded answers.

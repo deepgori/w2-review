@@ -49,7 +49,7 @@ if __name__ == "__main__":
         for text in result.notes:
             print(f"   note: {text}")
         for text in result.ask:
-            print(f"   ask:  {text}")
+            print(f"   client: {text}")
         if result.holds or not result.figures:
             held += 1
             continue

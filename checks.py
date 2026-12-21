@@ -254,8 +254,9 @@ def check_rules(figures, by, cfg, holds, ask, notes):
     if "TP" in codes:
         occupation = set(re.findall(r"\b\d{3}\b", clean(by["box14b"].value)))
         if not occupation:
-            ask.append(f"Ask {employer} for a corrected W-2 (Form W-2c): tips are reported "
-                       "with code TP but box 14b has no occupation code, so the tips deduction can't be checked.")
+            ask.append(f"Your W-2 from {employer} shows tips (code TP) but no occupation code in box 14b. "
+                       "Could you ask them for a corrected W-2 (Form W-2c)? We need the code to check the new "
+                       "tips deduction.")
         elif occupation == {"000"}:
             notes.append("Box 14b is 000, so these tips aren't from a qualifying occupation and don't count "
                          "toward the tips deduction.")

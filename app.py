@@ -26,6 +26,11 @@ RUN_NAMES = {"qwen3.5_4b": "Qwen3.5 4B (recorded)", "qwen3_8b": "Qwen3 8B (recor
 ICON = {"ACCEPT": "✅ accepted", "BLANK": "➖ blank", "CHECK": "🟡 check"}
 
 
+def rows_height(n):
+    """Pixel height that shows every row of a table without scrolling."""
+    return 35 * (n + 1) + 3
+
+
 def shown(f):
     if f.value is None:
         return ""
@@ -120,7 +125,7 @@ for path in sorted((sample / "w2").glob("*.txt")):
         for h in result.holds:
             st.error("Held: " + h)
         for a in result.ask:
-            st.warning("Ask: " + a)
+            st.warning("Message for the client: " + a)
         for n in result.notes:
             st.info(n)
         if not result.figures or held:
@@ -128,10 +133,12 @@ for path in sorted((sample / "w2").glob("*.txt")):
             continue
         totals["figures"] += len(result.figures)
         totals["check"] += len(result.to_check)
-        st.dataframe(pd.DataFrame([{"Figure": f.name, "Model read": shown(f), "Decision": ICON[f.status],
-                                    "Why": f.why or "all checks passed", "Quoted from the W-2": f.quote or ""}
-                                   for f in result.figures if f.status != "BLANK" or f.quote]),
-                     hide_index=True, width="stretch")
+        rows = [{"Figure": f.name, "Model read": shown(f), "Decision": ICON[f.status],
+                 "Why": f.why or "all checks passed", "Quoted from the W-2": f.quote or ""}
+                for f in result.figures if f.status != "BLANK" or f.quote]
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", height=rows_height(len(rows)),
+                     column_config={"Why": st.column_config.TextColumn(width="large"),
+                                    "Quoted from the W-2": st.column_config.TextColumn(width="medium")})
         edited = None
         if result.to_check:
             st.markdown("**Your check.** Fix the value if it's wrong, then tick it.")
@@ -139,7 +146,7 @@ for path in sorted((sample / "w2").glob("*.txt")):
                 pd.DataFrame([{"Figure": f.name, "Model read": shown(f), "Correct value": shown(f),
                                "Checked": False} for f in result.to_check]),
                 disabled=["Figure", "Model read"], hide_index=True, width="stretch",
-                key=f"edit|{sample.name}|{run}|{path.name}")
+                height=rows_height(len(result.to_check)), key=f"edit|{sample.name}|{run}|{path.name}")
         checked = {} if edited is None else {r["Figure"]: r for r in edited.to_dict("records")}
         record.append({"file": path.name, "layout": result.layout, "notes": result.notes, "ask": result.ask,
                        "figures": [{
