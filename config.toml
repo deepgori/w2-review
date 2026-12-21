@@ -27,3 +27,16 @@ api_key_env = ""             # name of the environment variable holding a paid p
 #   provider = "openai_compatible", name = "<model>", base_url = "https://api.openai.com/v1", api_key_env = "OPENAI_API_KEY"
 #   provider = "openai_compatible", name = "<model>", base_url = "https://generativelanguage.googleapis.com/v1beta/openai/", api_key_env = "GEMINI_API_KEY"
 #   provider = "anthropic", name = "<model>", api_key_env = "ANTHROPIC_API_KEY"
+
+# ---- The hosted demo: a free hosted open model, so visitors to the live app can run a real reading ----
+# Used only when the key named below is set (Streamlit secrets or the environment). Made-up W-2s only:
+# free tiers may keep what they're sent. In a firm, the [model] slot above runs locally instead.
+[hosted]
+provider = "openai_compatible"
+label = "Groq free tier"
+base_url = "https://api.groq.com/openai/v1"
+api_key_env = "GROQ_API_KEY"
+names = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]  # tried in order; the next one is used if one is at its free limit
+# gpt-oss returns its reasoning apart from the answer; low effort keeps a reading fast and inside the free
+# tier's 8K tokens a minute. The default 1,024-token cap can cut off a full W-2 reading.
+extra_body = {reasoning_effort = "low", max_completion_tokens = 3000}

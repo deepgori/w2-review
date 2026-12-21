@@ -73,10 +73,12 @@ def _ollama(text, cfg):
 
 def _openai_compatible(text, cfg):
     from openai import OpenAI
-    client = OpenAI(base_url=cfg["base_url"], api_key=os.environ[cfg["api_key_env"]], timeout=120)
+    client = OpenAI(base_url=cfg["base_url"], api_key=cfg.get("api_key") or os.environ[cfg["api_key_env"]],
+                    timeout=120)
     reply = client.chat.completions.create(
         model=cfg["name"], temperature=0, response_format={"type": "json_object"},
-        messages=[{"role": "system", "content": PROMPT}, {"role": "user", "content": text}])
+        messages=[{"role": "system", "content": PROMPT}, {"role": "user", "content": text}],
+        **({"extra_body": cfg["extra_body"]} if cfg.get("extra_body") else {}))
     return reply.choices[0].message.content
 
 

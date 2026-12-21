@@ -15,6 +15,7 @@ from cli import load_answers
 from make_w2s import KINDS, LAYOUTS, USUAL_LAYOUT, make_one, numbers
 from readers import PROMPT_VERSION, read_w2
 from simulate import MISTAKES, answer_key, simulated_reading
+from w2_pdf import text_of, to_pdf, to_png
 
 ROOT = Path(__file__).resolve().parent
 SAMPLES = sorted(p for p in (ROOT / "samples").iterdir() if p.is_dir())
@@ -25,8 +26,11 @@ ABOUT = {
     "3_teacher": "A California teacher. Boxes 3 and 4 are blank because the job isn't covered by Social "
                  "Security, so the usual math doesn't apply.",
     "4_invalid": "Last year's W-2, an unreadable scan, and a W-2 read with mistakes planted by hand."}
+HOSTED = CONFIG.get("hosted", {})
 RUN_NAMES = {"qwen3.5_4b": "Qwen3.5 4B (recorded)", "qwen3_8b": "Qwen3 8B (recorded)",
-             "planted": "Planted mistakes (by hand)", "live": "Live model from config.toml"}
+             "planted": "Planted mistakes (by hand)",
+             "hosted": f"Live AI: {HOSTED.get('names', ['?'])[0].split('/')[-1]} ({HOSTED.get('label', 'hosted')})",
+             "live": f"Live model: {CONFIG['model']['name']} (local)"}
 ICON = {"ACCEPT": "✅ accepted", "BLANK": "➖ blank", "CHECK": "🟡 check"}
 COLUMNS = {"Why": st.column_config.TextColumn(width="large"),
            "Quoted from the W-2": st.column_config.TextColumn(width="medium")}
@@ -62,6 +66,44 @@ def live_model_ready():
         return False
 
 
+def secret(name):
+    """A key from the environment or Streamlit secrets, or None. Keys are never shown on the page."""
+    if not name:
+        return None
+    if os.getenv(name):
+        return os.getenv(name)
+    try:
+        return st.secrets.get(name)
+    except Exception:                                   # no secrets file
+        return None
+
+
+def hosted_ready():
+    return bool(HOSTED and secret(HOSTED.get("api_key_env")))
+
+
+def read_live(text, reader):
+    """A live reading and the model that made it. The hosted slot tries its free models in order,
+    moving on when one is at its free limit or no longer offered."""
+    if reader == "live":
+        return read_w2(text)["parsed"], CONFIG["model"]["name"]
+    import openai
+    for i, name in enumerate(HOSTED["names"]):
+        cfg = {**HOSTED, "name": name, "api_key": secret(HOSTED["api_key_env"])}
+        try:
+            return read_w2(text, cfg)["parsed"], name
+        except (openai.RateLimitError, openai.NotFoundError):
+            if i == len(HOSTED["names"]) - 1:
+                raise
+
+
+def failure(e):
+    if type(e).__name__ == "RateLimitError":
+        return ("The free hosted model is at its limit (free tiers allow a set number of readings a minute and "
+                "a day). Try again in a minute, or use the simulated reader. Nothing was guessed.")
+    return f"The model call failed ({type(e).__name__}). Nothing was guessed."
+
+
 def show_messages(result):
     for h in result.holds:
         st.error("Held: " + h)
@@ -80,26 +122,31 @@ def show_samples(history):
     runs = [p.name for p in sorted((ROOT / "runs").iterdir()) if (p / "samples" / sample.name).exists()] \
         if (ROOT / "runs").exists() else []
     runs += ["planted"] if (sample / "planted.json").exists() else []
+    runs += ["hosted"] if hosted_ready() else []
     runs += ["live"] if live_model_ready() else []
     run = st.radio("Whose reading to check", runs, format_func=lambda r: RUN_NAMES.get(r, r), horizontal=True)
     if run is None:
         st.error("No recorded model answers found. Run: python run_model.py")
         return
 
-    if run == "live":
+    if run in ("hosted", "live"):
         cache = st.session_state.setdefault("live", {})
-        answers = {}
+        answers, models = {}, set()
         for path in sorted((sample / "w2").glob("*.txt")):
-            key = (str(path), CONFIG["model"]["name"])
+            key = (str(path), run)
             if key not in cache:
-                with st.spinner(f"{CONFIG['model']['name']} is reading {path.name}..."):
+                with st.spinner(f"{RUN_NAMES[run]} is reading {path.name}..."):
                     try:
-                        cache[key] = read_w2(path.read_text())["parsed"]
+                        cache[key] = read_live(path.read_text(), run)
                     except Exception as e:
-                        st.error(f"The model call failed ({type(e).__name__}). Nothing was guessed.")
+                        st.error(failure(e))
                         return
-            answers[path.name] = cache[key]
-        meta = {"model": CONFIG["model"]["name"], "prompt_version": PROMPT_VERSION, "recorded_at": "live"}
+            answers[path.name], model = cache[key]
+            models.add(model)
+        meta = {"model": ", ".join(sorted(models)), "prompt_version": PROMPT_VERSION, "recorded_at": "live"}
+        st.caption(f"Read live just now by {meta['model']}" + (
+            f" on {HOSTED['label']}. The W-2 text goes to the hosted model, which is fine for made-up W-2s; "
+            "in a firm the same code runs a local model." if run == "hosted" else ", running on this computer."))
     elif run == "planted":
         answers = load_answers(sample, run)
         meta = {"model": "none: planted by hand", "prompt_version": None, "recorded_at": None}
@@ -211,9 +258,22 @@ def change_numbers(n, kind, seed):
     return n
 
 
+@st.cache_data(show_spinner=False, max_entries=64)
+def as_pdf(text):
+    """A made-up W-2 drawn as a PDF, its picture, and the text pulled back out of it."""
+    pdf = to_pdf(text)
+    return pdf, to_png(pdf), text_of(pdf)
+
+
+@st.cache_data(show_spinner=False, max_entries=8)
+def read_upload(data):
+    """An uploaded PDF's picture and text. A scan or photo gives a picture but almost no text."""
+    return to_png(data), text_of(data)
+
+
 def show_maker(history):
-    st.markdown("Make a made-up W-2, pick mistakes for the reader to make, and see which ones the checks "
-                "catch. The checks are the same code as in the other tabs.")
+    st.markdown("Make a made-up W-2 as a PDF, have it read, and see which numbers the checks send to a "
+                "person. The checks are the same code as in the other tabs.")
     c1, c2, c3, c4 = st.columns([3, 3, 1.2, 1.4], vertical_alignment="bottom")
     kind = c1.selectbox("Kind of W-2", list(KINDS), format_func=lambda k: KINDS.get(k, k), key="make_kind")
     layout = c2.selectbox("Printed by", LAYOUT_ORDER, index=LAYOUT_ORDER.index(USUAL_LAYOUT[kind]),
@@ -224,22 +284,50 @@ def show_maker(history):
         seed = st.session_state["make_seed"] = seed + 1
     with st.expander("Change the numbers"):
         n = change_numbers(numbers(kind, seed), kind, seed)
-    try:
-        made, truth = make_one(kind, layout, n, year, seed)
-    except ValueError as e:
-        st.error(str(e))
-        return
+    with st.expander("Or upload your own W-2 PDF (made-up numbers only)"):
+        upload = st.file_uploader("A W-2 PDF", type="pdf", max_upload_size=5, key="make_upload",
+                                  label_visibility="collapsed")
+        st.caption("The app pulls the text out of the PDF and a live model reads it. There's no answer key for "
+                   "an upload. A scan or phone photo has no text to pull, so it's held rather than guessed.")
+    if upload is not None:
+        try:
+            picture, made = read_upload(upload.getvalue())
+        except Exception:
+            st.error("That file couldn't be opened as a PDF.")
+            return
+        pdf, truth, source = None, None, upload.name
+    else:
+        try:
+            made, truth = make_one(kind, layout, n, year, seed)
+        except ValueError as e:
+            st.error(str(e))
+            return
+        pdf, picture, made = as_pdf(made)
+        source = "made up"
 
-    readers = ["simulated"] + (["live"] if live_model_ready() else [])
+    readers = (["hosted"] if hosted_ready() else []) + (["simulated"] if truth else []) + \
+        (["live"] if live_model_ready() else [])
+    if truth is None and len(made.split()) < CONFIG["min_readable_words"]:
+        st.image(picture, width=480)
+        st.warning("Held: this PDF has almost no text to pull, so it's likely a scan or a photo. Reading scans "
+                   "needs OCR, which this prototype doesn't do, so nothing was read or guessed.")
+        return
+    if not readers:
+        st.info("Reading an uploaded W-2 needs a live model, and none is set up here.")
+        return
     paper, controls = st.columns([1.3, 1])
     with controls:
-        names = {"simulated": "Simulated reader (no AI)", "live": f"Live model: {CONFIG['model']['name']}"}
+        names = {**RUN_NAMES, "simulated": "Simulated reader (no AI)"}
         reader = st.radio("Who reads it", readers, horizontal=True, key="make_reader",
                           format_func=lambda r: names.get(r, r))
         picked = []
+        if reader == "hosted":
+            st.caption(f"A real open model reads the W-2 text on {HOSTED['label']}, so use made-up W-2s only. "
+                       "In a firm, the same code runs a local model and client W-2s never leave the office.")
         if reader == "simulated":
-            st.caption("No model runs on this hosted page, so the reading here is simulated: the correct "
-                       "reading with real quotes, plus the mistakes you tick.")
+            st.caption(("No model runs in this mode" if hosted_ready() else "No model runs on this hosted page")
+                       + ", so the reading here is simulated: the correct reading with real quotes, plus the "
+                       "mistakes you tick.")
             st.markdown("**Mistakes the reader makes**")
             picked = [k for k, m in MISTAKES.items()
                       if st.checkbox(f"{m.label} · *{m.source}*", value=k == "lookalike", key=f"make_mistake|{k}")]
@@ -248,13 +336,19 @@ def show_maker(history):
                        "the real models, the simulated reader is 0.95 sure of every answer.")
         use_track = st.checkbox("Use the payroll layout's track record", value=True, key="make_track")
     with paper:
-        st.markdown("**The W-2** (made up)")
-        if reader == "live":
-            text = st.text_area("The W-2 as text. You can edit it.", made, height=420,
+        st.markdown(f"**The W-2** ({source})")
+        st.image(picture, width="stretch")
+        if pdf:
+            st.download_button("Download this W-2 as a PDF", pdf, f"w2_{kind}_{layout}_{year}_{seed}.pdf",
+                               "application/pdf", key="make_pdf")
+        label = "The text pulled from the PDF: what the reader reads"
+        if reader in ("hosted", "live"):
+            text = st.text_area(label + ". You can edit it.", made, height=300,
                                 key="make_text|" + hashlib.sha256(made.encode()).hexdigest()[:12])
         else:
             text = made
-            st.code(made, language=None, wrap_lines=True)
+            with st.expander(label):
+                st.code(made, language=None, wrap_lines=True)
 
     if reader == "simulated":
         reading, done = simulated_reading(text, truth, picked)
@@ -264,26 +358,26 @@ def show_maker(history):
                     f"- {did}" if did else f"- {MISTAKES[k].label}: nothing on this W-2 left for it to change"
                     for k, did in done))
     else:
-        model = CONFIG["model"]["name"]
         cache = st.session_state.setdefault("live_made", {})
-        if (text, model) not in cache:
+        if (text, reader) not in cache:
             with controls:
-                go = st.button(f"Read it with {model}", type="primary")
-                st.caption("Takes about a minute on a laptop.")
+                go = st.button("Read it with AI", type="primary", key="make_read")
+                st.caption("Takes a few seconds." if reader == "hosted" else "Takes about a minute on a laptop.")
             if not go:
                 return
-            with st.spinner(f"{model} is reading the W-2..."):
+            with st.spinner(f"{names[reader]} is reading the W-2..."):
                 try:
-                    cache[(text, model)] = read_w2(text)["parsed"]
+                    cache[(text, reader)] = read_live(text, reader)
                 except Exception as e:
-                    st.error(f"The model call failed ({type(e).__name__}). Nothing was guessed.")
+                    st.error(failure(e))
                     return
-        reading, done = cache[(text, model)], []
-        with controls, st.expander("What the model returned"):
+        (reading, model), done = cache[(text, reader)], []
+        with controls, st.expander(f"What {model} returned"):
             st.json(reading if reading is not None else "no usable answer")
 
-    result = review(text, reading, history, file_key=f"made|{kind}|{layout}|{seed}", use_history=use_track)
-    graded = text == made
+    file_key = f"made|{kind}|{layout}|{seed}" if truth else "upload|" + hashlib.sha256(made.encode()).hexdigest()[:12]
+    result = review(text, reading, history, file_key=file_key, use_history=use_track)
+    graded = truth is not None and text == made
     st.markdown(f"#### What the checks decided\nPayroll layout: **{result.layout}**")
     show_messages(result)
     if not result.figures:
@@ -307,8 +401,9 @@ def show_maker(history):
                  column_config=COLUMNS)
 
     if not graded:
-        st.markdown(f"You edited the W-2, so there's no answer key. {len(result.to_check)} of "
-                    f"{len(result.figures)} figures go to a person.")
+        st.markdown(("There's no answer key for an uploaded W-2. " if truth is None else
+                     "You edited the W-2, so there's no answer key. ")
+                    + f"{len(result.to_check)} of {len(result.figures)} figures go to a person.")
         return
     wrong = [(f, right) for f, (right, w) in zip(result.figures, key) if w]
     caught = [f for f, _ in wrong if f.status == "CHECK"]
@@ -353,10 +448,14 @@ with st.expander("New here? How to read this page", expanded=True):
         "decision: ✅ **accepted**, with the checks it passed, or 🟡 **check**, with the reason a person "
         "should look. Suggested order: **typical**, **new 2026 codes** (real mistakes by the model, each "
         "caught), **teacher** (unusual but valid, so no false alarm), **invalid** (last year's W-2, an "
-        "unreadable scan, and mistakes planted by hand). Switch *Whose reading to check* to compare models.\n"
-        "- **Make a new W-2:** make your own W-2, tick mistakes for the reader to make, and see which checks "
-        "catch them. No model runs on this hosted page, so that reading is simulated and labeled as such.\n"
-        "- **Report card:** how the checks did on 20 test W-2s with known answers.")
+        "unreadable scan, and mistakes planted by hand). Switch *Whose reading to check* to compare models"
+        + (", or pick **Live AI** to have a real open model read them now.\n" if hosted_ready() else ".\n")
+        + ("- **Make a new W-2:** make your own W-2 and have a real open model read it live, or tick mistakes "
+           "for a simulated reader to make. Either way, see which figures the checks send to a person and "
+           "whether the answer key agrees.\n" if hosted_ready() else
+           "- **Make a new W-2:** make your own W-2, tick mistakes for the reader to make, and see which checks "
+           "catch them. No model runs on this hosted page, so that reading is simulated and labeled as such.\n")
+        + "- **Report card:** how the checks did on 20 test W-2s with known answers.")
 
 history = st.session_state.setdefault("history", read_history((ROOT / "history.csv").read_text()))
 samples_tab, make_tab, report_tab = st.tabs(["Sample clients", "Make a new W-2", "Report card"])

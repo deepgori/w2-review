@@ -6,14 +6,18 @@ import pytest
 from checks import read_history, review
 from make_w2s import KINDS, LAYOUTS, make_one, numbers
 from simulate import MISTAKES, answer_key, careful_reading, simulated_reading
+from w2_pdf import text_of, to_pdf
 
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = read_history((ROOT / "history.csv").read_text())
-CASES = [(kind, layout, year) for kind in KINDS for layout in LAYOUTS for year in (2026, 2025)]
+# Every case runs twice: the W-2's text as typed, and the text pulled back out of its PDF (what the app reads).
+CASES = [(kind, layout, year, via) for kind in KINDS for layout in LAYOUTS for year in (2026, 2025)
+         for via in ("text", "pdf")]
 
 
-def made(kind, layout, year=2026, seed=1, **change):
-    return make_one(kind, layout, {**numbers(kind, seed), **change}, year, seed)
+def made(kind, layout, year=2026, seed=1, via="text", **change):
+    text, truth = make_one(kind, layout, {**numbers(kind, seed), **change}, year, seed)
+    return (text_of(to_pdf(text)) if via == "pdf" else text), truth
 
 
 def graded(text, truth, reading, use_history=True):
@@ -23,14 +27,14 @@ def graded(text, truth, reading, use_history=True):
     return result, [f for f, (_, wrong) in zip(result.figures, key) if wrong], left
 
 
-@pytest.mark.parametrize("kind,layout,year", CASES)
-def test_a_correct_reading_passes_the_content_checks(kind, layout, year):
-    text, truth = made(kind, layout, year)
+@pytest.mark.parametrize("kind,layout,year,via", CASES)
+def test_a_correct_reading_passes_the_content_checks(kind, layout, year, via):
+    text, truth = made(kind, layout, year, via=via)
     result, wrong, left = graded(text, truth, careful_reading(text, truth), use_history=False)
     assert not wrong and not left
     flagged = {f.name for f in result.figures if {"quote", "math"} & {k for k, _ in f.reasons}}
-    if (kind, layout) == ("teacher", "tiptrack"):      # known false alarm: blank box 3 ends a table row
-        assert flagged <= {"Box 3 Social Security wages"}
+    if (kind, layout) == ("teacher", "tiptrack"):      # known false alarm: blank boxes 3 and 4 sit in table rows
+        assert flagged <= {"Box 3 Social Security wages", "Box 4 Social Security tax"}
     else:
         assert not flagged
 
@@ -38,8 +42,8 @@ def test_a_correct_reading_passes_the_content_checks(kind, layout, year):
 @pytest.mark.parametrize("mistake", [m for m in MISTAKES if m != "next_box"])
 def test_each_mistake_is_caught_on_every_kind_of_w2(mistake):
     tried = 0
-    for kind, layout, year in CASES:
-        text, truth = made(kind, layout, year)
+    for kind, layout, year, via in CASES:
+        text, truth = made(kind, layout, year, via=via)
         reading, done = simulated_reading(text, truth, [mistake])
         if done[0][1] is None:                         # no place for it on this W-2
             continue
@@ -52,16 +56,17 @@ def test_each_mistake_is_caught_on_every_kind_of_w2(mistake):
 
 
 def test_all_mistakes_at_once_are_caught_with_the_track_record():
-    for kind, layout, year in CASES:
-        text, truth = made(kind, layout, year)
+    for kind, layout, year, via in CASES:
+        text, truth = made(kind, layout, year, via=via)
         reading, _ = simulated_reading(text, truth, list(MISTAKES))
         _, wrong, left = graded(text, truth, reading)
         assert wrong and not left and all(f.status == "CHECK" for f in wrong), (kind, layout)
 
 
-def test_a_number_from_the_next_column_needs_the_track_record_on_tiptrack():
+@pytest.mark.parametrize("via", ["text", "pdf"])
+def test_a_number_from_the_next_column_needs_the_track_record_on_tiptrack(via):
     for layout in LAYOUTS:
-        text, truth = made("office", layout)
+        text, truth = made("office", layout, via=via)
         reading, _ = simulated_reading(text, truth, ["next_box"])
         for use_history in (True, False):
             _, wrong, _ = graded(text, truth, reading, use_history)
