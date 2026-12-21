@@ -18,7 +18,7 @@ All W-2s, people and companies are made up. Not tax advice.
 
 ## Try it in 15 minutes
 
-1. Open the live app: [LIVE APP LINK]. Nothing to install. It replays the models' recorded answers.
+1. Open the live app: https://w2-review.streamlit.app. Nothing to install. It replays the models' recorded answers.
 2. Go through the four clients in order: **typical**, **new 2026 codes**, **teacher**, **invalid**. Every figure shows its decision and why, and "What the model returned" shows the model's raw answer.
 3. Switch *Whose reading to check* to see Qwen3 8B's different mistakes on the same W-2, or (under **invalid**) the mistakes planted by hand.
 4. Scroll to the report card at the bottom: 20 test W-2s with known answers.
