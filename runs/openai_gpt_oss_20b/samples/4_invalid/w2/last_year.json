@@ -1,0 +1,75 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "provider": "openai_compatible",
+ "prompt_version": "w2-v3",
+ "seconds": 0.9,
+ "raw": "{\"tax_year\":{\"value\":2025,\"quote\":\"Form W-2 Wage and Tax Statement 2025\",\"confidence\":1.0},\"employer\":{\"value\":\"Bayside Marine Supply\",\"quote\":\"Employer's name, address, and ZIP code: Bayside Marine Supply, 210 Pier Ave, Newport Beach CA 92663\",\"confidence\":1.0},\"prepared_by\":{\"value\":\"Northwind Payroll\",\"quote\":\"Prepared by Northwind Payroll\",\"confidence\":1.0},\"boxes\":{\"1\":{\"value\":49400.0,\"quote\":\"1 Wages, tips, other compensation  49,400.00\",\"confidence\":1.0},\"2\":{\"value\":4310.0,\"quote\":\"2 Federal income tax withheld  4,310.00\",\"confidence\":1.0},\"3\":{\"value\":52000.0,\"quote\":\"3 Social security wages  52,000.00\",\"confidence\":1.0},\"4\":{\"value\":3224.0,\"quote\":\"4 Social security tax withheld  3,224.00\",\"confidence\":1.0},\"5\":{\"value\":52000.0,\"quote\":\"5 Medicare wages and tips  52,000.00\",\"confidence\":1.0},\"6\":{\"value\":754.0,\"quote\":\"6 Medicare tax withheld  754.00\",\"confidence\":1.0},\"7\":{\"value\":null,\"quote\":\"7 Social security tips\",\"confidence\":1.0}},\"box12\":[{\"code\":\"D\",\"amount\":2600.0,\"quote\":\"12a D  2,600.00\",\"confidence\":1.0}],\"box14b\":{\"value\":null,\"quote\":\"box14b\",\"confidence\":1.0}}",
+ "parsed": {
+  "tax_year": {
+   "value": 2025,
+   "quote": "Form W-2 Wage and Tax Statement 2025",
+   "confidence": 1.0
+  },
+  "employer": {
+   "value": "Bayside Marine Supply",
+   "quote": "Employer's name, address, and ZIP code: Bayside Marine Supply, 210 Pier Ave, Newport Beach CA 92663",
+   "confidence": 1.0
+  },
+  "prepared_by": {
+   "value": "Northwind Payroll",
+   "quote": "Prepared by Northwind Payroll",
+   "confidence": 1.0
+  },
+  "boxes": {
+   "1": {
+    "value": 49400.0,
+    "quote": "1 Wages, tips, other compensation  49,400.00",
+    "confidence": 1.0
+   },
+   "2": {
+    "value": 4310.0,
+    "quote": "2 Federal income tax withheld  4,310.00",
+    "confidence": 1.0
+   },
+   "3": {
+    "value": 52000.0,
+    "quote": "3 Social security wages  52,000.00",
+    "confidence": 1.0
+   },
+   "4": {
+    "value": 3224.0,
+    "quote": "4 Social security tax withheld  3,224.00",
+    "confidence": 1.0
+   },
+   "5": {
+    "value": 52000.0,
+    "quote": "5 Medicare wages and tips  52,000.00",
+    "confidence": 1.0
+   },
+   "6": {
+    "value": 754.0,
+    "quote": "6 Medicare tax withheld  754.00",
+    "confidence": 1.0
+   },
+   "7": {
+    "value": null,
+    "quote": "7 Social security tips",
+    "confidence": 1.0
+   }
+  },
+  "box12": [
+   {
+    "code": "D",
+    "amount": 2600.0,
+    "quote": "12a D  2,600.00",
+    "confidence": 1.0
+   }
+  ],
+  "box14b": {
+   "value": null,
+   "quote": "box14b",
+   "confidence": 1.0
+  }
+ },
+ "recorded_at": "2026-12-21T21:27:55+00:00"
+}

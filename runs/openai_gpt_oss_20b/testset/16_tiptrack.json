@@ -1,0 +1,81 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "provider": "openai_compatible",
+ "prompt_version": "w2-v3",
+ "seconds": 0.9,
+ "raw": "{\"tax_year\":{\"value\":2026,\"quote\":\"FORM W-2  2026  WAGE AND TAX STATEMENT\",\"confidence\":1.0},\"employer\":{\"value\":\"Harbor Light Hotel\",\"quote\":\"EMPLOYER  Harbor Light Hotel\",\"confidence\":1.0},\"prepared_by\":{\"value\":\"TipTrack Payroll\",\"quote\":\"Printed by TipTrack Payroll\",\"confidence\":1.0},\"boxes\":{\"1\":{\"value\":79012.19,\"quote\":\"1 Wages, tips, other comp. | 79,012.19\",\"confidence\":1.0},\"2\":{\"value\":8691.34,\"quote\":\"2 Federal income tax withheld | 8,691.34\",\"confidence\":1.0},\"3\":{\"value\":64241.81,\"quote\":\"3 Social security wages | 64,241.81\",\"confidence\":1.0},\"4\":{\"value\":4898.76,\"quote\":\"4 Social security tax withheld | 4,898.76\",\"confidence\":1.0},\"5\":{\"value\":79012.19,\"quote\":\"5 Medicare wages and tips | 79,012.19\",\"confidence\":1.0},\"6\":{\"value\":1145.68,\"quote\":\"6 Medicare tax withheld | 1,145.68\",\"confidence\":1.0},\"7\":{\"value\":14770.38,\"quote\":\"7 Social security tips | 14,770.38\",\"confidence\":1.0}},\"box12\":[{\"code\":\"TP\",\"amount\":14770.38,\"quote\":\"12a | TP 14,770.38\",\"confidence\":1.0},{\"code\":\"TT\",\"amount\":1758.41,\"quote\":\"12b | TT 1,758.41\",\"confidence\":1.0}],\"box14b\":{\"value\":\"102\",\"quote\":\"14b Tipped occupation code\\n102\",\"confidence\":1.0}}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "FORM W-2  2026  WAGE AND TAX STATEMENT",
+   "confidence": 1.0
+  },
+  "employer": {
+   "value": "Harbor Light Hotel",
+   "quote": "EMPLOYER  Harbor Light Hotel",
+   "confidence": 1.0
+  },
+  "prepared_by": {
+   "value": "TipTrack Payroll",
+   "quote": "Printed by TipTrack Payroll",
+   "confidence": 1.0
+  },
+  "boxes": {
+   "1": {
+    "value": 79012.19,
+    "quote": "1 Wages, tips, other comp. | 79,012.19",
+    "confidence": 1.0
+   },
+   "2": {
+    "value": 8691.34,
+    "quote": "2 Federal income tax withheld | 8,691.34",
+    "confidence": 1.0
+   },
+   "3": {
+    "value": 64241.81,
+    "quote": "3 Social security wages | 64,241.81",
+    "confidence": 1.0
+   },
+   "4": {
+    "value": 4898.76,
+    "quote": "4 Social security tax withheld | 4,898.76",
+    "confidence": 1.0
+   },
+   "5": {
+    "value": 79012.19,
+    "quote": "5 Medicare wages and tips | 79,012.19",
+    "confidence": 1.0
+   },
+   "6": {
+    "value": 1145.68,
+    "quote": "6 Medicare tax withheld | 1,145.68",
+    "confidence": 1.0
+   },
+   "7": {
+    "value": 14770.38,
+    "quote": "7 Social security tips | 14,770.38",
+    "confidence": 1.0
+   }
+  },
+  "box12": [
+   {
+    "code": "TP",
+    "amount": 14770.38,
+    "quote": "12a | TP 14,770.38",
+    "confidence": 1.0
+   },
+   {
+    "code": "TT",
+    "amount": 1758.41,
+    "quote": "12b | TT 1,758.41",
+    "confidence": 1.0
+   }
+  ],
+  "box14b": {
+   "value": "102",
+   "quote": "14b Tipped occupation code\n102",
+   "confidence": 1.0
+  }
+ },
+ "recorded_at": "2026-12-21T20:33:44+00:00"
+}

@@ -101,8 +101,8 @@ if __name__ == "__main__":
     models = sorted(p.name for p in (ROOT / "runs").iterdir()
                     if (p / "testset").exists() and len(list((p / "testset").glob("*.json"))) == 20)
     lines = ["# Report card on the 20 test W-2s", "",
-             "Synthetic W-2s in five payroll layouts, read by real open-source models running locally "
-             "through Ollama. Their answers are saved in runs/. Mistakes are counted against "
+             "Synthetic W-2s in five payroll layouts, read by real open-weight models: Qwen3.5 4B and Qwen3 8B "
+             "running locally through Ollama, and gpt-oss-20b on Groq's free tier. Their answers are saved in runs/. Mistakes are counted against "
              "testset/answers.json.", "",
              "| Model | How figures are chosen for a person | Figures | Misread | Misreads caught | "
              "Sent to a person | Correct but sent anyway |", "|---|---|---|---|---|---|---|"]

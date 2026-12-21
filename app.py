@@ -28,6 +28,7 @@ ABOUT = {
     "4_invalid": "Last year's W-2, an unreadable scan, and a W-2 read with mistakes planted by hand."}
 HOSTED = CONFIG.get("hosted", {})
 RUN_NAMES = {"qwen3.5_4b": "Qwen3.5 4B (recorded)", "qwen3_8b": "Qwen3 8B (recorded)",
+             "openai_gpt_oss_20b": "gpt-oss-20b (recorded)",
              "planted": "Planted mistakes (by hand)",
              "hosted": f"Live AI: {HOSTED.get('names', ['?'])[0].split('/')[-1]} ({HOSTED.get('label', 'hosted')})",
              "live": f"Live model: {CONFIG['model']['name']} (local)"}
@@ -154,8 +155,9 @@ def show_samples(history):
     else:
         answers = load_answers(sample, run)
         saved = next((ROOT / "runs" / run / "samples" / sample.name).rglob("*.json"))
-        meta = {k: json.loads(saved.read_text()).get(k) for k in ("model", "prompt_version", "recorded_at")}
-        st.caption(f"Recorded answers from {meta['model']} running locally through Ollama "
+        meta = {k: json.loads(saved.read_text()).get(k) for k in ("model", "prompt_version", "recorded_at", "provider")}
+        where = "running locally through Ollama" if meta["provider"] == "ollama" else f"on {HOSTED['label']}"
+        st.caption(f"Recorded answers from {meta['model']} {where} "
                    f"(prompt {meta['prompt_version']}, {str(meta['recorded_at'])[:10]}).")
 
     totals = {"figures": 0, "check": 0, "held": 0}
@@ -435,7 +437,7 @@ def show_report():
     if not report.exists():
         st.info("No report card yet. Run: python evaluate.py")
         return
-    st.markdown("How the checks did on 20 test W-2s with known answers, read by two real open-source models.")
+    st.markdown("How the checks did on 20 test W-2s with known answers, read by three real open-weight models: two on a laptop, one on Groq's free tier.")
     st.markdown(report.read_text().split("\n", 1)[1].replace("\n## ", "\n#### "))
 
 
@@ -446,7 +448,7 @@ st.caption("An AI model reads each W-2 and quotes what it read. Code checks ever
            "checks only what's flagged. All W-2s are made up. Not tax advice.")
 with st.expander("New here? How to read this page", expanded=True):
     st.markdown(
-        "- **Sample clients:** answers recorded from two real open-source models. Every number gets a "
+        "- **Sample clients:** answers recorded from three real open-weight models. Every number gets a "
         "decision: ✅ **accepted**, with the checks it passed, or 🟡 **check**, with the reason a person "
         "should look. Suggested order: **typical**, **new 2026 codes** (real mistakes by the model, each "
         "caught), **teacher** (unusual but valid, so no false alarm), **invalid** (last year's W-2, an "

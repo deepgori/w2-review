@@ -8,7 +8,7 @@ This prototype decides, figure by figure, which numbers a person should check:
 - **Code checks every number** four ways: the quote, the form's own math, the payroll layout's track record, and this year's rules.
 - **A person checks** only what's flagged. Everything else is accepted with its reason.
 
-The brief says no paid service is required, so the prototype uses a free open-source model, **Qwen3.5 4B**, running locally through Ollama. That also keeps the W-2s on the machine. The model is a swappable part: OpenAI, Gemini or Anthropic is one setting in `config.toml`, and any model has to pass the same report card first. Those connections are written but weren't run, since no paid service was used. A second open-source model, Qwen3 8B, was run the same way to show a swap: it makes different mistakes, and the same checks catch them.
+The brief says no paid service is required, so the prototype uses a free open-source model, **Qwen3.5 4B**, running locally through Ollama. That also keeps the W-2s on the machine. The model is a swappable part: OpenAI, Gemini or Anthropic is one setting in `config.toml`, and any model has to pass the same report card first. The paid connections are written but weren't run, since no paid service was used. A second open-source model, Qwen3 8B, was run the same way to show a swap: it makes different mistakes, and the same checks catch them. A third, the open-weight gpt-oss-20b, ran through the same OpenAI-style connection on Groq's free tier, which is also what lets visitors to the hosted app run a real reading.
 
 All W-2s, people and companies are made up. Not tax advice.
 
@@ -100,12 +100,15 @@ Each figure ends up ✅ accepted, ➖ blank or 🟡 check, with its reasons. The
 | Qwen3 8B | All checks | 33 of 225 | **33** | 96 (43%) |
 | | Without the track record | | **33** | 61 (27%) |
 | | The model's confidence only (below 0.80) | | **0** | 0 |
+| gpt-oss-20b (Groq free tier) | All checks | 7 of 217 | **7** | 71 (33%) |
+| | Without the track record | | **7** | 30 (14%) |
+| | The model's confidence only (below 0.80) | | **0** | 0 |
 
 What it shows:
 
-- **Both models read every dollar amount in boxes 1 to 7 correctly.** Every mistake was a box 12 code or box 14b: look-alike codes (DD read as D, TT read as T), codes taken from the "12a" and "12b" labels, and labels or other text put in box 14b. Codes matter: TP and TT drive the new tips and overtime deductions.
+- **All three models read every dollar amount in boxes 1 to 7 correctly.** Every mistake was in box 12 or box 14b: look-alike codes (DD read as D, TT read as T), codes taken from the "12a" and "12b" labels, lines left out, one box 12 amount missing a digit (gpt-oss-20b read 12,645.70 as 1,245.70 at 1.0 confidence while quoting 12,645.70), and labels or other text put in box 14b. Codes matter: TP and TT drive the new tips and overtime deductions.
 - **Confidence didn't help.** Every wrong answer the models gave came with a confidence of 0.85 to 1.0, and the lines they skipped had no confidence at all, so a confidence cut-off caught none.
-- **The quote, page and rule checks caught every mistake on their own.** The track record added 35 to 40 figures for a person without catching anything extra. Its job is the mistake those checks can't see, a wrong value that is quoted and fits the math, and these models didn't make one here. The Make a new W-2 tab shows one: on TipTrack's table layout, a number taken from the next column. Measuring that on real W-2s comes first. If it doesn't happen, the track record should go.
+- **The quote, page and rule checks caught every mistake on their own.** The track record added 35 to 41 figures for a person without catching anything extra. Its job is the mistake those checks can't see, a wrong value that is quoted and fits the math, and these models didn't make one here. The Make a new W-2 tab shows one: on TipTrack's table layout, a number taken from the next column. Measuring that on real W-2s comes first. If it doesn't happen, the track record should go.
 - **The math checks didn't fire on a real mistake either**, because the dollar amounts were right. They catch the planted swapped digits, and would matter more on scans.
 
 ## Changing the rules

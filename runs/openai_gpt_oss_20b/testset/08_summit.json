@@ -1,0 +1,81 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "provider": "openai_compatible",
+ "prompt_version": "w2-v3",
+ "seconds": 1.0,
+ "raw": "{\"tax_year\":{\"value\":2026,\"quote\":\"Tax year 2026\",\"confidence\":1.0},\"employer\":{\"value\":\"Ironleaf Software Inc.\",\"quote\":\"Employer name: Ironleaf Software Inc.\",\"confidence\":1.0},\"prepared_by\":{\"value\":\"Summit Payroll Services\",\"quote\":\"Summit Payroll Services - Employee copy\",\"confidence\":1.0},\"boxes\":{\"1\":{\"value\":81729.4,\"quote\":\"1 Wages, tips, other comp. 81,729.40\",\"confidence\":1.0},\"2\":{\"value\":8990.23,\"quote\":\"2 Federal income tax withheld 8,990.23\",\"confidence\":1.0},\"3\":{\"value\":81729.4,\"quote\":\"3 Social security wages 81,729.40\",\"confidence\":1.0},\"4\":{\"value\":5067.22,\"quote\":\"4 Social security tax withheld 5,067.22\",\"confidence\":1.0},\"5\":{\"value\":81729.4,\"quote\":\"5 Medicare wages and tips 81,729.40\",\"confidence\":1.0},\"6\":{\"value\":1185.08,\"quote\":\"6 Medicare tax withheld 1,185.08\",\"confidence\":1.0},\"7\":{\"value\":null,\"quote\":\"7 Social security tips\",\"confidence\":1.0}},\"box12\":[{\"code\":\"W\",\"amount\":1500.0,\"quote\":\"12a W 1,500.00\",\"confidence\":1.0},{\"code\":\"DD\",\"amount\":9600.0,\"quote\":\"12b DD 9,600.00\",\"confidence\":1.0}],\"box14b\":{\"value\":null,\"quote\":\"box14b\",\"confidence\":1.0}}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "Tax year 2026",
+   "confidence": 1.0
+  },
+  "employer": {
+   "value": "Ironleaf Software Inc.",
+   "quote": "Employer name: Ironleaf Software Inc.",
+   "confidence": 1.0
+  },
+  "prepared_by": {
+   "value": "Summit Payroll Services",
+   "quote": "Summit Payroll Services - Employee copy",
+   "confidence": 1.0
+  },
+  "boxes": {
+   "1": {
+    "value": 81729.4,
+    "quote": "1 Wages, tips, other comp. 81,729.40",
+    "confidence": 1.0
+   },
+   "2": {
+    "value": 8990.23,
+    "quote": "2 Federal income tax withheld 8,990.23",
+    "confidence": 1.0
+   },
+   "3": {
+    "value": 81729.4,
+    "quote": "3 Social security wages 81,729.40",
+    "confidence": 1.0
+   },
+   "4": {
+    "value": 5067.22,
+    "quote": "4 Social security tax withheld 5,067.22",
+    "confidence": 1.0
+   },
+   "5": {
+    "value": 81729.4,
+    "quote": "5 Medicare wages and tips 81,729.40",
+    "confidence": 1.0
+   },
+   "6": {
+    "value": 1185.08,
+    "quote": "6 Medicare tax withheld 1,185.08",
+    "confidence": 1.0
+   },
+   "7": {
+    "value": null,
+    "quote": "7 Social security tips",
+    "confidence": 1.0
+   }
+  },
+  "box12": [
+   {
+    "code": "W",
+    "amount": 1500.0,
+    "quote": "12a W 1,500.00",
+    "confidence": 1.0
+   },
+   {
+    "code": "DD",
+    "amount": 9600.0,
+    "quote": "12b DD 9,600.00",
+    "confidence": 1.0
+   }
+  ],
+  "box14b": {
+   "value": null,
+   "quote": "box14b",
+   "confidence": 1.0
+  }
+ },
+ "recorded_at": "2026-12-21T20:30:58+00:00"
+}

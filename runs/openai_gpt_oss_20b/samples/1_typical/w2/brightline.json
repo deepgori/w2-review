@@ -1,0 +1,81 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "provider": "openai_compatible",
+ "prompt_version": "w2-v3",
+ "seconds": 0.8,
+ "raw": "{\"tax_year\":{\"value\":2026,\"quote\":\"Form W-2 Wage and Tax Statement 2026\",\"confidence\":1.0},\"employer\":{\"value\":\"Brightline Logistics Inc., 4400 Harbor Blvd, Costa Mesa CA 92626\",\"quote\":\"Employer's name, address, and ZIP code: Brightline Logistics Inc., 4400 Harbor Blvd, Costa Mesa CA 92626\",\"confidence\":1.0},\"prepared_by\":{\"value\":\"Northwind Payroll\",\"quote\":\"Prepared by Northwind Payroll\",\"confidence\":1.0},\"boxes\":{\"1\":{\"value\":84210.0,\"quote\":\"1 Wages, tips, other compensation  84,210.00\",\"confidence\":1.0},\"2\":{\"value\":9870.0,\"quote\":\"2 Federal income tax withheld  9,870.00\",\"confidence\":1.0},\"3\":{\"value\":90000.0,\"quote\":\"3 Social security wages  90,000.00\",\"confidence\":1.0},\"4\":{\"value\":5580.0,\"quote\":\"4 Social security tax withheld  5,580.00\",\"confidence\":1.0},\"5\":{\"value\":90000.0,\"quote\":\"5 Medicare wages and tips  90,000.00\",\"confidence\":1.0},\"6\":{\"value\":1305.0,\"quote\":\"6 Medicare tax withheld  1,305.00\",\"confidence\":1.0},\"7\":{\"value\":null,\"quote\":\"7 Social security tips\",\"confidence\":1.0}},\"box12\":[{\"code\":\"D\",\"amount\":5790.0,\"quote\":\"12a D  5,790.00\",\"confidence\":1.0},{\"code\":\"DD\",\"amount\":7200.0,\"quote\":\"12b DD  7,200.00\",\"confidence\":1.0}],\"box14b\":{\"value\":null,\"quote\":\"box14b\",\"confidence\":1.0}}",
+ "parsed": {
+  "tax_year": {
+   "value": 2026,
+   "quote": "Form W-2 Wage and Tax Statement 2026",
+   "confidence": 1.0
+  },
+  "employer": {
+   "value": "Brightline Logistics Inc., 4400 Harbor Blvd, Costa Mesa CA 92626",
+   "quote": "Employer's name, address, and ZIP code: Brightline Logistics Inc., 4400 Harbor Blvd, Costa Mesa CA 92626",
+   "confidence": 1.0
+  },
+  "prepared_by": {
+   "value": "Northwind Payroll",
+   "quote": "Prepared by Northwind Payroll",
+   "confidence": 1.0
+  },
+  "boxes": {
+   "1": {
+    "value": 84210.0,
+    "quote": "1 Wages, tips, other compensation  84,210.00",
+    "confidence": 1.0
+   },
+   "2": {
+    "value": 9870.0,
+    "quote": "2 Federal income tax withheld  9,870.00",
+    "confidence": 1.0
+   },
+   "3": {
+    "value": 90000.0,
+    "quote": "3 Social security wages  90,000.00",
+    "confidence": 1.0
+   },
+   "4": {
+    "value": 5580.0,
+    "quote": "4 Social security tax withheld  5,580.00",
+    "confidence": 1.0
+   },
+   "5": {
+    "value": 90000.0,
+    "quote": "5 Medicare wages and tips  90,000.00",
+    "confidence": 1.0
+   },
+   "6": {
+    "value": 1305.0,
+    "quote": "6 Medicare tax withheld  1,305.00",
+    "confidence": 1.0
+   },
+   "7": {
+    "value": null,
+    "quote": "7 Social security tips",
+    "confidence": 1.0
+   }
+  },
+  "box12": [
+   {
+    "code": "D",
+    "amount": 5790.0,
+    "quote": "12a D  5,790.00",
+    "confidence": 1.0
+   },
+   {
+    "code": "DD",
+    "amount": 7200.0,
+    "quote": "12b DD  7,200.00",
+    "confidence": 1.0
+   }
+  ],
+  "box14b": {
+   "value": null,
+   "quote": "box14b",
+   "confidence": 1.0
+  }
+ },
+ "recorded_at": "2026-12-21T21:26:11+00:00"
+}
