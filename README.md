@@ -93,7 +93,7 @@ Each figure ends up ✅ accepted, ➖ blank or 🟡 check, with its reasons. The
 What it shows:
 
 - **Both models read every dollar amount in boxes 1 to 7 correctly.** Every mistake was a box 12 code or box 14b: look-alike codes (DD read as D, TT read as T), codes taken from the "12a" and "12b" labels, and labels or other text put in box 14b. Codes matter: TP and TT drive the new tips and overtime deductions.
-- **Confidence didn't help.** Every mistake came with a confidence of 0.85 to 1.0, so a confidence cut-off caught none.
+- **Confidence didn't help.** Every wrong answer the models gave came with a confidence of 0.85 to 1.0, and the lines they skipped had no confidence at all, so a confidence cut-off caught none.
 - **The quote, page and rule checks caught every mistake on their own.** The track record added 35 to 40 figures for a person without catching anything extra. Its job is the mistake those checks can't see, a wrong value that is quoted and fits the math, and these models didn't make one here. Measuring that on real W-2s comes first. If it doesn't happen, the track record should go.
 - **The math checks didn't fire on a real mistake either**, because the dollar amounts were right. They catch the planted swapped digits, and would matter more on scans.
 
