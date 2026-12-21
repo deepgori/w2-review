@@ -25,9 +25,9 @@ All W-2s, people and companies are made up. Not tax advice.
 4. **Report card:** 20 test W-2s with known answers.
 5. Optional: run it locally (below), run the tests, or read `checks.py`, where every decision is made.
 
-![The Make a new W-2 tab: a made-up restaurant W-2, three mistakes copied from the real models, and an answer key](docs/make_w2.png)
+![The Make a new W-2 tab: a made-up restaurant W-2 drawn as a PDF, read live by gpt-oss-20b, with an answer key](docs/make_w2.png)
 
-*Make a new W-2: three mistakes copied from the real models, ticked on a made-up W-2. The answer key shows each wrong figure caught, with the reason.*
+*Make a new W-2: a made-up restaurant W-2, drawn as a PDF and read live by gpt-oss-20b on Groq's free tier. The model took the codes from the line labels, reading "12a TP" as code A and "12b TT" as code B, much as it did on the test set. The checks sent all four wrong figures to a person and accepted every right one.*
 
 ## Run it
 

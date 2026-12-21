@@ -33,7 +33,8 @@ RUN_NAMES = {"qwen3.5_4b": "Qwen3.5 4B (recorded)", "qwen3_8b": "Qwen3 8B (recor
              "hosted": f"Live AI: {HOSTED.get('names', ['?'])[0].split('/')[-1]} ({HOSTED.get('label', 'hosted')})",
              "live": f"Live model: {CONFIG['model']['name']} (local)"}
 ICON = {"ACCEPT": "✅ accepted", "BLANK": "➖ blank", "CHECK": "🟡 check"}
-COLUMNS = {"Why": st.column_config.TextColumn(width="large"),
+COLUMNS = {"Answer key": st.column_config.TextColumn(width=125),    # room for "✘ wrong, MISSED"
+           "Why": st.column_config.TextColumn(width="large"),
            "Quoted from the W-2": st.column_config.TextColumn(width="medium")}
 LAYOUT_ORDER = ["northwind", "summit", "tiptrack", "county", "plain"]
 CHECK_NAMES = {"quote": "the quote check", "math": "the math check", "rules": "this year's rules",
